@@ -19,8 +19,8 @@ export function Tag({
         active
           ? "border-accent bg-accent text-on-accent"
           : onInk
-            ? "border-line-on-ink text-muted-on-ink"
-            : "border-line bg-white/[0.035] text-ink-soft",
+            ? "frost border-line-on-ink text-muted-on-ink"
+            : "frost border-line text-ink-soft",
         className,
       )}
     >

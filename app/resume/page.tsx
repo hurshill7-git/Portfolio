@@ -148,7 +148,7 @@ export default function ResumePage() {
                         {e.location && <span className="text-muted"> · {e.location}</span>}
                       </p>
                     </div>
-                    <p className="shrink-0 rounded-full border border-line px-3 py-1 font-mono text-xs text-ink-soft">
+                    <p className="frost shrink-0 rounded-full border border-line px-3 py-1 font-mono text-xs text-ink-soft">
                       {e.period}
                     </p>
                   </div>
@@ -195,7 +195,7 @@ export default function ResumePage() {
                     <h3 className="font-display text-xl text-ink">{ed.qualification}</h3>
                     <p className="mt-1 text-ink-soft">{ed.org}</p>
                   </div>
-                  <p className="shrink-0 rounded-full border border-line px-3 py-1 font-mono text-xs text-ink-soft">
+                  <p className="frost shrink-0 rounded-full border border-line px-3 py-1 font-mono text-xs text-ink-soft">
                     {ed.period}
                   </p>
                 </div>

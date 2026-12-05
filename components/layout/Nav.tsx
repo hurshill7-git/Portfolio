@@ -57,7 +57,7 @@ export function Nav() {
         </ul>
 
         <div className="hidden items-center justify-end gap-3 md:flex">
-          <span className="hidden items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-ink-soft lg:inline-flex">
+          <span className="frost hidden items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-ink-soft lg:inline-flex">
             <span
               aria-hidden="true"
               className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]"
