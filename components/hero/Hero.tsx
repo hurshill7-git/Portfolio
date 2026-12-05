@@ -19,7 +19,8 @@ export function Hero() {
     <section className="border-b border-line">
       <div className="container-x py-16 md:py-28">
         <h1 className="max-w-4xl font-display text-4xl text-ink">
-          I make dense health-tech software make sense.
+          {/* Non-breaking hyphen keeps "health-tech" on one line on mobile. */}
+          I make dense health&#8209;tech software make sense.
         </h1>
 
         <p className="mt-6 max-w-[60ch] text-lg leading-[1.6] text-ink-soft md:text-xl">

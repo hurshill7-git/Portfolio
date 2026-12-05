@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero/Hero";
 import { Container } from "@/components/ui/Container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { ScrollTextReveal } from "@/components/interactions/ScrollTextReveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
-import { ProjectCard } from "@/components/work/ProjectCard";
+import { StoryCard } from "@/components/work/StoryCard";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
@@ -14,20 +11,60 @@ import { site, toolkit } from "@/lib/site";
 
 export default function HomePage() {
   const featured = getFeaturedWork();
+  const products = featured.filter((w) => w.group === "product");
+  const builder = featured.filter((w) => w.group === "builder");
 
   return (
     <>
       <Hero />
 
-      {/* About teaser */}
-      <section className="py-16 md:py-28">
+      {/* Selected work */}
+      <section id="work" aria-labelledby="work-heading" className="py-16 md:py-28">
+        <Container>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 id="work-heading" className="font-display text-3xl text-ink">
+              Selected work
+            </h2>
+            <Link
+              href="/work"
+              className="link-underline text-sm text-muted hover:text-ink"
+            >
+              View all work ↗
+            </Link>
+          </div>
+
+          <ul className="mt-12 flex flex-col gap-20 md:mt-16 md:gap-28">
+            {products.map((w, i) => (
+              <li key={w.slug}>
+                <StoryCard work={w} size="lg" priority={i === 0} />
+              </li>
+            ))}
+          </ul>
+
+          {builder.length > 0 && (
+            <div className="mt-24 border-t border-line pt-16 md:mt-32 md:pt-20">
+              <h3 className="font-display text-2xl text-ink">
+                Builder side projects at 314e
+              </h3>
+              <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
+                {builder.map((w) => (
+                  <li key={w.slug}>
+                    <StoryCard work={w} size="sm" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Container>
+      </section>
+
+      {/* About */}
+      <section id="about" className="border-t border-line py-16 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-3">
-              <Reveal>
-                <p className="label">About</p>
-              </Reveal>
-              <Reveal delay={0.1} className="mt-8">
+              <p className="label">About</p>
+              <div className="mt-8">
                 <ExpandableFrame
                   src="/profile-styled.png"
                   alt={`Portrait of ${site.name}`}
@@ -35,44 +72,21 @@ export default function HomePage() {
                   revealOn="container"
                   sizes="(min-width: 768px) 25vw, 60vw"
                 />
-              </Reveal>
+              </div>
             </div>
             <div className="md:col-span-9">
-              <ScrollTextReveal
-                className="font-display text-2xl leading-snug text-ink md:text-3xl"
-                text={`I'm ${site.shortName}, an experience designer at 314e Corp. Most days I'm making dense health-tech software make sense to the people who live in it. The rest of the time I'm deep in brand, motion, or a 3D rabbit hole. Happiest when a hard problem gets simple enough that it just clicks.`}
-              />
-              <Reveal delay={0.15}>
-                <div className="mt-8">
-                  <Button href="/about" variant="outline">
-                    More about me
-                  </Button>
-                </div>
-              </Reveal>
+              <p className="font-display text-2xl leading-snug text-ink md:text-3xl">
+                {`I'm ${site.shortName}, an experience designer at 314e Corp. Most days I'm making dense health-tech software make sense to the people who live in it. The rest of the time I'm deep in brand, motion, or a 3D rabbit hole. Happiest when a hard problem gets simple enough that it just clicks.`}
+              </p>
+              <div className="mt-8">
+                <Button href="/about" variant="outline">
+                  More about me
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
       </section>
-
-      {/* Selected work */}
-      <Container as="section" className="border-t border-line py-16 md:py-28">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Work I'd show you over coffee"
-          aside={
-            <Link href="/work" className="link-underline">
-              View all work ↗
-            </Link>
-          }
-        />
-        <RevealGroup className="mt-12 grid gap-x-8 gap-y-16 md:mt-16 md:grid-cols-2">
-          {featured.map((w, i) => (
-            <RevealItem key={w.slug}>
-              <ProjectCard work={w} priority={i === 0} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Container>
 
       {/* What people say */}
       <Testimonials />
@@ -81,10 +95,10 @@ export default function HomePage() {
       <section className="border-t border-line py-16 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
-            <Reveal className="md:col-span-3">
+            <div className="md:col-span-3">
               <p className="label">What I build with</p>
-            </Reveal>
-            <Reveal className="md:col-span-9">
+            </div>
+            <div className="md:col-span-9">
               <ul className="flex flex-wrap gap-3">
                 {toolkit.map((t) => (
                   <li key={t}>
@@ -92,7 +106,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>
@@ -100,17 +114,15 @@ export default function HomePage() {
       {/* Contact band */}
       <section className="border-t border-line py-24 md:py-32">
         <Container className="text-center">
-          <Reveal>
-            <p className="label mb-6">Available for new work</p>
-            <h2 className="font-display text-4xl text-ink">
-              Got something complex?
-              <br />
-              Let&apos;s make it simple.
-            </h2>
-            <div className="mt-10 flex justify-center">
-              <Button href={`mailto:${site.email}`}>{site.email}</Button>
-            </div>
-          </Reveal>
+          <p className="label mb-6">Available for new work</p>
+          <h2 className="font-display text-4xl text-ink">
+            Got something complex?
+            <br />
+            Let&apos;s make it simple.
+          </h2>
+          <div className="mt-10 flex justify-center">
+            <Button href={`mailto:${site.email}`}>{site.email}</Button>
+          </div>
         </Container>
       </section>
     </>
