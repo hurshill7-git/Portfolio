@@ -1,0 +1,193 @@
+---
+title: "Truman"
+# TODO(Harshil): confirm the company name "Truman" / "The humane company" is fine to show publicly, and whether you may use their logo (no logo is shown yet).
+client: "Truman"
+summary: "Truman is a mobile app for people in India who want to earn extra money alongside a job or studies. They refer bank credit cards to people they know and get paid for it."
+# TODO(Harshil): confirm your role label. Suggested: "Product designer. Worked directly with the CEO and founders."
+role: "Product designer, working directly with the CEO and founders"
+# TODO(Harshil): your exact dates on Truman. Add them as `timeline:` and they show in the facts row.
+platform: "Mobile app"
+tags:
+  - "Mobile"
+  - "Consumer"
+  - "Fintech"
+  - "India"
+cover: "/work/truman/cover.png"
+featured: true
+order: 1.5
+group: "product"
+cardProblem: "A mobile app that lets people in India earn by referring bank credit cards."
+cardChips:
+  - "Mobile"
+  - "Consumer"
+  - "Fintech"
+  - "India"
+storyRows:
+  - label: "My role"
+    value: "I designed the app, working directly with the CEO and founders."
+  - label: "The hard part"
+    value: "Most users had never done gig work. The app had to feel simple and trustworthy, while showing real bank products and a lot of leads."
+  - label: "What I did"
+    value: "Put the user's own business card at the top of home so sharing takes one tap. Added a \"popular products\" row. Built a category-left, items-right filter that people already know from food apps. Added pin-code search so users see which cards they can offer in their area."
+  - label: "Status"
+    # TODO(Harshil): one line on what happened next (built, tested, shipped), only if you know.
+    value: "I delivered the design to the founders."
+# TODO(Harshil): 2 to 3 sentences, in your own words, on the moment you knew this problem was real. Put them in whyItMattered below and the section appears.
+whyItMattered: ""
+published: true
+---
+
+{/* TODO(Harshil): is any of these screens under NDA? If so, say so on this page. */}
+
+<Section eyebrow="01 · Context & problem" title="Earning on the side, for people new to gig work">
+
+Truman is a gig-economy app for Indian residents. People earn an extra income by completing tasks for banks and financial institutions. The tasks shown in this design are selling credit cards for <Bank />.
+
+The gap: part-time work in India is spread across unreliable platforms. Task management is confusing, and earnings are unclear.
+
+The app needed to let a user:
+
+1. Find opportunities near them.
+2. Share a task with leads or on social media.
+3. Manage the leads they bring in.
+4. Learn the product through short training.
+
+Four challenges shaped the design:
+
+- **A very mixed user base.** Different ages, different comfort with apps.
+- **Clarity in task management.** Every task and lead had to be easy to follow.
+- **Bank brand integration.** Real bank products, with their own art and copy, inside one interface.
+- **Localization.** Language is chosen up front, before anything else.
+
+<Callout>
+The goal, in plain words: make earning feel simple and safe for someone who has never done this before.
+</Callout>
+
+</Section>
+
+<Section eyebrow="02 · Who it was for" title="Two groups we expected to use it most">
+
+We designed for two groups we expected to use it most: college students and homemakers. These were our working assumptions about the audience, not findings from research.
+
+{/* TODO(Harshil): did any user interviews or tests happen? If yes, describe them here. If no, leave this as is. */}
+
+I reviewed existing gig platforms. They had hard-to-navigate screens, unclear task details, and a flat look that did little to motivate anyone.
+
+{/* TODO(Harshil): which platforms did you look at? Name them only if you remember. */}
+
+</Section>
+
+<Section eyebrow="03 · Key decisions" title="Four decisions that made earning feel simple">
+
+<Decision n="01" title="My own business card sits at the top of home">
+
+**What.** Every user gets a business card with their name and contact details, pinned at the top of the home screen. They can share it with anyone in a tap. Setting it up is prompted early in the journey, right after login.
+
+**Why.** The whole job is passing products to people you know. If your card is always the first thing you see, sharing never needs hunting through menus. It also makes the user feel like they run a small business, not like they are doing a chore.
+
+**Tradeoff.** It uses prime space that could show earnings or tasks. I chose sharing over a dashboard because sharing is what earns the money.
+
+<Phones>
+  <Phone src="/work/truman/home.png" bank alt="Truman home screen: a greeting, the user's business card with name, title and phone number, a promotional banner, and a row of popular products" caption="Home. The business card is the first thing on the screen, with an Update link to edit it." />
+</Phones>
+
+{/* TODO(Harshil): export the business card creation flow screens and add them here. */}
+
+</Decision>
+
+<Decision n="02" title='"Popular products" right below the card'>
+
+**What.** A row under the card showing what other users are choosing most.
+
+**Why.** New users don't know what to offer first. This gives them a safe starting point. It also let the company highlight the cards and services it wanted to promote.
+
+**Tradeoff.** Promoting some products can push others down.
+
+{/* TODO(Harshil): how was "popular" decided: real usage, or what the company wanted to push? Write the honest answer here. Do not claim it was driven by data unless it was. */}
+
+<Phones>
+  <Phone src="/work/truman/home-popular.png" bank width="488" height="240" alt="The Popular Products row on the home screen: credit card, current account, demat account and personal loans" caption="The popular products row: credit cards, current accounts, demat accounts and personal loans." />
+</Phones>
+
+</Decision>
+
+<Decision n="03" title="Smart filters, adapted from a pattern people already know">
+
+**What.** Categories listed on the left, items on the right. You switch category and the list updates without leaving the screen.
+
+**Why.** Many Truman users were new to apps like this. I borrowed the layout Swiggy uses for its menus, because millions of people already know how to use it. Nobody has to learn anything. Inspired by the menu layout in Swiggy: I adapted a proven pattern instead of inventing a new one.
+
+**Tradeoff.** A familiar pattern is less distinctive. Familiarity mattered more than novelty for this audience.
+
+<Phones cols="2">
+  <Phone src="/work/truman/products.png" bank alt="Products screen: product categories in a rail on the left, bank credit card offers on the right, with a share menu open" caption="Products. Categories on the left, offers on the right. The share menu sends an offer to a lead or to anyone." />
+  <Phone src="/work/truman/filters.png" bank alt="Filters screen: Bank, Price, Offers and Discounts on the left, a checklist of banks on the right, and an Apply button" caption="Filters use the same split: pick a group on the left, tick options on the right." />
+</Phones>
+
+</Decision>
+
+<Decision n="04" title="Search by pin code">
+
+**What.** The user types their pin code and sees which cards they can refer and share in that area. The screens use 560048 as the example.
+
+**Why.** Offers differ by area, and showing something that doesn't apply to your area wastes time and loses trust. Local results mean every item on screen is something the user can act on.
+
+**Tradeoff.** It adds one step before browsing. I kept the step to a single field.
+
+<Phones>
+  <Phone src="/work/truman/pin-results.png" bank alt="Card list for pin code 560048, each card with a View Features link and a share button" caption="Results for pin code 560048. The pin sits at the top of the list with an edit icon, so changing area stays close at hand." />
+</Phones>
+
+{/* TODO(Harshil): export the pin code entry screen and add it next to the results. */}
+
+</Decision>
+
+</Section>
+
+<Section eyebrow="04 · More of what I designed" title="The rest of the app">
+
+<Phones>
+  <Phone src="/work/truman/leads.png" alt="Leads screen: an Add New Lead button, a recently added list of sample leads, and search" caption="Lead management: Add New Lead, a recent leads list and search." />
+  <Phone src="/work/truman/add-lead.png" alt="Add lead form with fields for first name, last name, nickname, email, mobile, PAN card and pin code" caption="Adding a lead takes the details the bank needs, in one form." />
+  <Phone src="/work/truman/leads-menu.png" alt="Leads list with a sort menu and a row menu offering Share Product, Update and Delete" caption="Sharing: send a product to a qualified lead from the list, or to anyone on social media from a product card." />
+  <Phone src="/work/truman/language.png" alt="Language picker after the splash screen, with Hindi and English options and a Continue button" caption="Language comes first, right after the splash screen." />
+  <Phone src="/work/truman/sign-up.png" alt="Sign up screen asking for a name and mobile number, with a Send OTP button" caption="OTP login with just a name and a mobile number." />
+  <Phone src="/work/truman/otp.png" alt="OTP verification screen with a six-digit code and a Verify button" caption="Verification, with a resend link if the code doesn't arrive." />
+</Phones>
+
+Browse training: short learning content inside the app, so users can learn a product before they share it.
+
+{/* TODO(Harshil): export the Browse training screen and add it to the grid above. Lead names, numbers, email and PAN in these screens were replaced with sample data before publishing. */}
+
+</Section>
+
+<Section eyebrow="05 · User journey" title="From download to first share">
+
+<JourneyFlow />
+
+</Section>
+
+<Section eyebrow="06 · Visual system" title="Near black, one green, and Inter">
+
+<VisualSystem />
+
+I used Inter in Regular, Medium and Semi-Bold. It is clean, modern and easy to read at every size on a phone.
+
+The card art and benefit copy belong to the bank. The interface around them is mine.
+
+</Section>
+
+<Section eyebrow="07 · Outcome" title="Delivered to the founders">
+
+I delivered the full design to the founders. I don't have launch numbers, user counts or payout figures to share, so I won't make any up.
+
+{/* TODO(Harshil): only if true, add one line on what the founders did with it (built, tested, shipped). */}
+{/* TODO(Harshil): any feedback you remember from the CEO or founders? A real quote, with their permission, beats a metric. Skip if none. Use <PullQuote> after adding it to lib/testimonials.ts. */}
+
+### What I'd do next (my view, not results)
+
+- Test whether users understand the business card step without help.
+- Check whether "popular products" helps new users start faster.
+- Make earnings and payout status visible earlier, since clarity on earnings was one of the original problems.
+
+</Section>

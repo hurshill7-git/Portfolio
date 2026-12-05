@@ -53,6 +53,18 @@ export function StoryCard({
         >
           {titleMain}
         </h3>
+        {work.cardChips && work.cardChips.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Project type">
+            {work.cardChips.map((c) => (
+              <li
+                key={c}
+                className="rounded-full border border-line bg-paper-raised px-3 py-1 text-sm text-ink-soft"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        )}
         {work.cardProblem && (
           <p
             className={cn(

@@ -28,6 +28,16 @@ export const nav = [
   { href: "#contact", label: "Contact", aria: "Contact: email and LinkedIn" },
 ] as const;
 
+/**
+ * Truman case study: whether the partner bank is named and its card art
+ * shown. Off until Harshil confirms it can stay public; while off, copy
+ * says "a leading Indian bank" and screens use the "-generic" exports
+ * (card art blurred, bank names replaced).
+ * TODO(Harshil): confirm naming Kotak Mahindra and showing the cards is OK, then set to true.
+ */
+export const SHOW_BANK_NAME = false;
+export const BANK_NAME = "Kotak Mahindra";
+
 /** Toolkit, grouped by what each tool is used for. (Notion was in the old
  *  flat list; it isn't part of any group in the portfolio brief.) */
 export const toolkitGroups = [

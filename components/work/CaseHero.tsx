@@ -15,13 +15,7 @@ function MetaItem({ label, value }: { label: string; value?: string }) {
 }
 
 /** "The story in 30 seconds": problem, role, the key call, outcome. */
-function StoryBlock({ story }: { story: NonNullable<Work["story"]> }) {
-  const rows = [
-    { label: "The problem", value: story.problem },
-    { label: "My role", value: story.role },
-    { label: "The call that mattered", value: story.call },
-    { label: "The outcome", value: story.outcome },
-  ];
+function StoryBlock({ rows }: { rows: { label: string; value: string }[] }) {
   return (
     <section
       aria-labelledby="story-heading"
@@ -52,6 +46,14 @@ function StoryBlock({ story }: { story: NonNullable<Work["story"]> }) {
  */
 export function CaseHero({ work }: { work: Work }) {
   const [titleMain, titleSub] = work.title.split(": ");
+  const storyRows =
+    work.storyRows ??
+    (work.story && [
+      { label: "The problem", value: work.story.problem },
+      { label: "My role", value: work.story.role },
+      { label: "The call that mattered", value: work.story.call },
+      { label: "The outcome", value: work.story.outcome },
+    ]);
 
   return (
     <header>
@@ -73,7 +75,7 @@ export function CaseHero({ work }: { work: Work }) {
           {work.summary}
         </p>
 
-        {work.story && <StoryBlock story={work.story} />}
+        {storyRows && <StoryBlock rows={storyRows} />}
 
         {work.metrics && work.metrics.length > 0 && (
           <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-3">

@@ -31,6 +31,10 @@ export type WorkFrontmatter = {
   impact?: string;
   /** "The story in 30 seconds" block at the top of the case study. */
   story?: { problem: string; role: string; call: string; outcome: string };
+  /** Same block with custom labels (used instead of `story` when set). */
+  storyRows?: { label: string; value: string }[];
+  /** Small chips on the homepage card. */
+  cardChips?: string[];
   /** Home card copy: the one-line problem and one real number. */
   cardProblem?: string;
   cardNumber?: string;

@@ -11,7 +11,7 @@ export function Footer() {
     <footer id="contact" className="bg-ink-bg text-paper-on-ink">
       <div className="container-x py-16 md:py-24">
         <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <p className="label mb-5 text-muted-on-ink">Let&apos;s work together</p>
             {/* TODO(Harshil): confirm before publishing the line "Open to senior product design roles. Say hello at hurshill7@gmail.com." (you currently work at 314e). If yes, add it here as a <p>. */}
             <a

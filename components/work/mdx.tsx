@@ -3,6 +3,7 @@ import type { MDXComponents } from "mdx/types";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
 import { LoopVideo } from "@/components/ui/LoopVideo";
+import { Bank, JourneyFlow, Phone, Phones, VisualSystem } from "@/components/work/mdx-mobile";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Carousel } from "@/components/work/Carousel";
 import { cn } from "@/lib/cn";
@@ -431,6 +432,11 @@ const components: MDXComponents = {
   BeforeAfter,
   Callout,
   PullQuote,
+  Bank,
+  Phones,
+  Phone,
+  JourneyFlow,
+  VisualSystem,
   InPlainTerms,
   Decision,
   ProcessSteps,

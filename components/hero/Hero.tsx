@@ -1,11 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 
+// Each chip links to the case study it comes from.
 const proof = [
-  "8 healthcare systems in production (ZSegment)",
-  "3x faster to find message segments (ZSegment)",
-  "15+ in-product help videos (Jeeves)",
+  { text: "8 healthcare systems in production (ZSegment)", href: "/work/zsegment" },
+  { text: "3x faster to find message segments (ZSegment)", href: "/work/zsegment" },
+  { text: "15+ in-product help videos (Jeeves)", href: "/work/jeeves" },
+  { text: "Consumer mobile app for India (Truman)", href: "/work/truman" },
 ];
 
 // The resume button only appears once /public/resume.pdf exists, so the
@@ -31,11 +34,13 @@ export function Hero() {
 
         <ul className="mt-8 flex flex-wrap gap-2" aria-label="Proof points">
           {proof.map((p) => (
-            <li
-              key={p}
-              className="rounded-full border border-line bg-paper-raised px-3 py-1.5 text-sm text-ink-soft"
-            >
-              {p}
+            <li key={p.text}>
+              <Link
+                href={p.href}
+                className="block rounded-full border border-line bg-paper-raised px-3 py-1.5 text-sm text-ink-soft transition-colors hover:border-ink hover:text-ink"
+              >
+                {p.text}
+              </Link>
             </li>
           ))}
         </ul>
