@@ -375,7 +375,7 @@ export function Step({
         {n}
       </span>
       <div className="min-w-0 flex-1 pt-1.5">
-        <h4 className="font-display text-lg text-ink md:text-xl">{title}</h4>
+        <h3 className="font-display text-lg text-ink md:text-xl">{title}</h3>
         <div className="step-body mt-1.5 text-base leading-relaxed text-ink-soft md:text-lg">
           {textChildren}
         </div>

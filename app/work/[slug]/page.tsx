@@ -23,13 +23,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const work = getWorkBySlug(slug);
   if (!work) return {};
+  // Cover image doubles as the link preview (LinkedIn, Slack, X).
+  const images = work.cover
+    ? [{ url: work.cover, alt: `${work.title}: cover image` }]
+    : undefined;
   return {
     title: work.title.split(": ")[0],
     description: work.summary,
+    alternates: { canonical: `/work/${slug}` },
     openGraph: {
       title: work.title,
       description: work.summary,
       type: "article",
+      url: `/work/${slug}`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: work.title,
+      description: work.summary,
+      images,
     },
   };
 }

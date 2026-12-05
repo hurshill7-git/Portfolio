@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/hero/Hero";
 import { Container } from "@/components/ui/Container";
@@ -8,6 +9,28 @@ import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { getFeaturedWork } from "@/lib/work";
 import { site, toolkitGroups } from "@/lib/site";
+
+const homeDescription =
+  "Product designer at 314e. I design the screens clinicians and operators live in, then build the tools and videos that help people use them.";
+
+export const metadata: Metadata = {
+  description: homeDescription,
+  // openGraph replaces the layout's object (shallow merge), so restate it.
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} · ${site.role}`,
+    description: homeDescription,
+    images: [{ url: "/work/zsegment/cover.png", alt: "ZSegment case study cover" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} · ${site.role}`,
+    description: homeDescription,
+    images: ["/work/zsegment/cover.png"],
+  },
+};
 
 export default function HomePage() {
   const featured = getFeaturedWork();

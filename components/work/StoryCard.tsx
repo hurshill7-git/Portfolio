@@ -23,7 +23,6 @@ export function StoryCard({
   return (
     <Link
       href={`/work/${work.slug}`}
-      aria-label={`Read the story: ${work.title}`}
       className={cn(
         "group block",
         lg && "md:grid md:grid-cols-12 md:items-center md:gap-12",
