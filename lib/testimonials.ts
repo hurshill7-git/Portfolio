@@ -11,6 +11,8 @@ export type Testimonial = {
   quote: string;
   name: string;
   role?: string;
+  /** Short label for the card, taken from the quote's own words. */
+  topic?: string;
   featured?: boolean;
 };
 
@@ -20,6 +22,7 @@ export const testimonials: Testimonial[] = [
       "For delivering exceptional help on the Jeeves videos and helping our customers adopt Jeeves: kudos for leading and executing it end-to-end.",
     name: "Abhilash R.",
     role: "Product Marketing Manager",
+    topic: "Jeeves videos",
     featured: true,
   },
   {
@@ -27,6 +30,7 @@ export const testimonials: Testimonial[] = [
       "Great work on the redesign. Your skills and commitment will be crucial as we move forward.",
     name: "Soumya A.",
     role: "Product Manager",
+    topic: "The redesign",
     featured: true,
   },
   {
@@ -34,6 +38,7 @@ export const testimonials: Testimonial[] = [
       "A big shoutout for the clear guidelines and support on the Jeeves help videos.",
     name: "Hari N.",
     role: "Sr. Graphic Designer",
+    topic: "Jeeves help videos",
     featured: true,
   },
   {
@@ -41,12 +46,14 @@ export const testimonials: Testimonial[] = [
       "Your contribution to getting the ViVE requirements out on time is truly invaluable.",
     name: "Nahid N.",
     role: "Sr. User Experience Designer",
+    topic: "ViVE requirements",
     featured: true,
   },
   {
     quote: "Vibe content looks amazing, great work!",
     name: "Pallavi K.",
     role: "Sr. User Experience Designer",
+    topic: "Vibe content",
     featured: true,
   },
 

@@ -326,6 +326,21 @@ a:focus-visible .logo-metal {
   100% { transform: translate(24px, 2px); }
 }
 
+/* Film grain and a soft top sheen for the testimonial cards (and any
+   gradient surface). Children need `relative` to sit above it. */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgb(255 255 255 / 0.18), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+
 /* Liquid chrome heading words (see the em rule in @layer components):
    the three layers move on different paths so the reflections flow. */
 @keyframes chrome-flow {
