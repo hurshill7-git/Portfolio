@@ -4,6 +4,9 @@ import { Hero } from "@/components/hero/Hero";
 import { Container } from "@/components/ui/Container";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
 import { StoryCard } from "@/components/work/StoryCard";
+import { Stats } from "@/components/home/Stats";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
@@ -41,60 +44,94 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Selected work */}
-      <section id="work" aria-labelledby="work-heading" className="py-16 md:py-28">
+      {/* By the numbers */}
+      <section aria-labelledby="numbers-heading" className="py-20 md:py-28">
         <Container>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 id="work-heading" className="font-display text-3xl text-ink">
-              Selected work
-            </h2>
-            <Link
-              href="/work"
-              className="link-underline text-sm text-muted hover:text-ink"
-            >
-              View all work →
-            </Link>
+          <SectionHeading
+            id="numbers-heading"
+            eyebrow="By the numbers"
+            title={
+              <>
+                Numbers from the <em>work</em>
+              </>
+            }
+            aside="Each one comes from a case study. Click a card for the story behind it."
+          />
+          <div className="mt-12 md:mt-16">
+            <Stats />
           </div>
+        </Container>
+      </section>
 
-          <ul className="mt-12 flex flex-col gap-20 md:mt-16 md:gap-28">
+      {/* Selected work */}
+      <section id="work" aria-labelledby="work-heading" className="py-20 md:py-28">
+        <Container>
+          <SectionHeading
+            id="work-heading"
+            eyebrow="Selected work"
+            title={
+              <>
+                Stories from the <em>screens</em>
+              </>
+            }
+            aside={
+              <>
+                Healthcare software, a consumer app, and the tools I built
+                around them.{" "}
+                <Link
+                  href="/work"
+                  className="whitespace-nowrap text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  View all work →
+                </Link>
+              </>
+            }
+          />
+
+          <ul className="mt-12 flex flex-col gap-6 md:mt-16 md:gap-8">
             {products.map((w, i) => (
-              <li key={w.slug}>
+              <Reveal as="li" key={w.slug}>
                 <StoryCard work={w} size="lg" priority={i === 0} />
-              </li>
+              </Reveal>
             ))}
           </ul>
 
           {builder.length > 0 && (
-            <div className="mt-24 border-t border-line pt-16 md:mt-32 md:pt-20">
-              <h3 className="font-display text-2xl text-ink">
-                Builder side projects at 314e
-              </h3>
-              <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
+            <div className="mt-24 md:mt-32">
+              <Reveal className="flex items-center gap-4">
+                <h3 className="font-display text-2xl text-ink">
+                  Builder side projects at 314e
+                </h3>
+                <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              </Reveal>
+              <RevealGroup as="ul" className="mt-10 grid gap-4 md:grid-cols-3">
                 {builder.map((w) => (
-                  <li key={w.slug}>
+                  <RevealItem as="li" key={w.slug}>
                     <StoryCard work={w} size="sm" />
-                  </li>
+                  </RevealItem>
                 ))}
-              </ul>
+              </RevealGroup>
             </div>
           )}
         </Container>
       </section>
 
       {/* About */}
-      <section
-        id="about"
-        aria-labelledby="about-heading"
-        className="border-t border-line py-16 md:py-28"
-      >
+      <section id="about" aria-labelledby="about-heading" className="py-20 md:py-28">
         <Container>
-          <div className="grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h2 id="about-heading" className="font-display text-3xl text-ink">
-                About
-              </h2>
+          <SectionHeading
+            id="about-heading"
+            eyebrow="About"
+            title={
+              <>
+                Designer, and <em>accidental</em> builder
+              </>
+            }
+          />
+          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12">
+            <Reveal className="md:col-span-4 lg:col-span-3">
               {/* TODO(Harshil): add a real photo of you and one personal detail if you want. Until then this keeps the portrait already on the live site. */}
-              <div className="mt-8 max-w-xs">
+              <div className="glass max-w-xs rounded-2xl p-2.5">
                 <ExpandableFrame
                   src="/profile-styled.png"
                   alt={`Portrait of ${site.name}`}
@@ -103,8 +140,11 @@ export default function HomePage() {
                   sizes="(min-width: 768px) 25vw, 60vw"
                 />
               </div>
-            </div>
-            <div className="space-y-6 md:col-span-8 lg:col-span-7 lg:col-start-5">
+            </Reveal>
+            <Reveal
+              delay={0.1}
+              className="space-y-6 md:col-span-8 lg:col-span-7 lg:col-start-5"
+            >
               <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
                 I&apos;m {site.shortName}, a product designer at 314e, a
                 health-tech company. Most days I make dense software make sense
@@ -127,7 +167,7 @@ export default function HomePage() {
                   More about me
                 </Button>
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -136,35 +176,35 @@ export default function HomePage() {
       <Testimonials />
 
       {/* Toolkit */}
-      <section className="border-t border-line py-16 md:py-28">
+      <section aria-labelledby="toolkit-heading" className="py-20 md:py-28">
         <Container>
-          <div className="grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h2 className="font-display text-3xl text-ink">What I build with</h2>
-            </div>
-            <div className="flex flex-col gap-8 md:col-span-8 lg:col-span-9">
-              {toolkitGroups.map((g) => (
-                <div key={g.label}>
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">
-                    {g.label}
-                  </h3>
-                  <ul className="mt-3 flex flex-wrap gap-3">
-                    {g.tools.map((t) => (
-                      <li key={t}>
-                        <Tag className="px-4 py-2 text-xs">{t}</Tag>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+          <SectionHeading
+            id="toolkit-heading"
+            eyebrow="Toolkit"
+            title={
+              <>
+                What I <em>build</em> with
+              </>
+            }
+          />
+          <RevealGroup className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3">
+            {toolkitGroups.map((g) => (
+              <RevealItem key={g.label} className="glass rounded-2xl p-6">
+                <h3 className="label">{g.label}</h3>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {g.tools.map((t) => (
+                    <li key={t}>
+                      <Tag className="px-3.5 py-1.5 text-sm">{t}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </Container>
       </section>
 
-      {/* Contact lives in the footer (id="contact"), directly below. The old
-          "Available for new work" band was removed: it repeated the footer
-          and signalled job-seeking, which Harshil has not confirmed. */}
+      {/* Contact lives in the footer (id="contact"), directly below. */}
     </>
   );
 }

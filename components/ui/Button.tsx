@@ -7,9 +7,10 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors duration-200 disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-accent px-6 py-3",
+  primary:
+    "bg-accent text-on-accent px-6 py-3 transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[0_0_32px_-6px_var(--accent)]",
   outline:
-    "border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-paper px-6 py-3",
+    "border border-line-strong bg-white/[0.04] text-ink backdrop-blur-md px-6 py-3 hover:border-white/30 hover:bg-white/[0.08]",
   ghost: "text-ink hover:text-accent px-2 py-1",
 };
 

@@ -1,71 +1,58 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (toggled by adding `.dark` to <html>). */
-@custom-variant dark (&:where(.dark, .dark *));
+/* The site is dark only; `dark:` variants always apply. */
+@custom-variant dark (&:where(:root, :root *));
 
 /* ------------------------------------------------------------------ *
  * Design tokens
- * A plain, structured neutral system: white ground, dark grey text,
- * one blue accent — no warmth, no flourish.
+ * Dark only: near-black ground, warm off-white text, one orange-red
+ * accent. Cards are smoked glass over a slow light ribbon.
  * ------------------------------------------------------------------ */
 :root {
   /* Neutrals */
-  --paper: #ffffff;
-  --paper-raised: #f8f9fa;
-  --ink: #202124;
-  --ink-soft: #3c4043;
-  --muted: #5f6368;
-  --line: #dadce0;
-  --line-strong: #bdc1c6;
+  --paper: #0a0a0b;
+  --paper-raised: #141416;
+  --ink: #f4f3ef;
+  --ink-soft: #c2c0b9;
+  --muted: #8f8d87; /* 5.9:1 on --paper */
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.18);
 
-  /* Inverted (used by the footer band) */
-  --ink-bg: #202124;
-  --ink-bg-raised: #292a2d;
-  --paper-on-ink: #e8eaed;
-  --muted-on-ink: #9aa0a6;
-  --line-on-ink: #3c4043;
+  /* "Ink band" (footer) sits a step darker than the page. */
+  --ink-bg: #060607;
+  --ink-bg-raised: #111113;
+  --paper-on-ink: #f4f3ef;
+  --muted-on-ink: #8f8d87;
+  --line-on-ink: rgb(255 255 255 / 0.09);
 
-  /* Accent (Google blue 700: 5.3:1 on white, passes AA for body text) */
-  --accent: #1967d2;
-  --accent-soft: #e8f0fe;
+  /* Accent: warm orange-red, 6.6:1 on --paper. Text on it is --paper. */
+  --accent: #ff5b2e;
+  --accent-soft: rgb(255 91 46 / 0.12);
+  --on-accent: #0a0a0b;
 
-  /* Motion: one curve, three durations, nothing over 250ms. Only used for
-     state changes (hover, focus, open/close). No ambient or scroll motion. */
+  /* Glass surface */
+  --glass: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+  --glass-solid: rgb(17 17 19 / 0.72);
+
+  /* Motion: one curve. State changes 150-250ms; reveals 700ms. */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out-expo: var(--ease-standard); /* legacy alias */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 250ms;
+  --duration-reveal: 700ms;
 
   /* Typography */
   --font-display: var(--font-sans);
-  --font-sans: var(--font-roboto);
-  --font-mono: var(--font-roboto-mono);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
 
   /* Layout (8px grid) */
   --container: 75rem; /* 1200px */
   --gutter: clamp(1.25rem, 5vw, 4rem);
-}
 
-/* Dark theme — redefine the semantic tokens; components flip automatically. */
-.dark {
-  --paper: #202124;
-  --paper-raised: #292a2d;
-  --ink: #e8eaed;
-  --ink-soft: #c4c7c5;
-  --muted: #9aa0a6;
-  --line: #3c4043;
-  --line-strong: #5f6368;
-
-  /* The "ink band" (footer) goes a touch darker so it still reads as distinct. */
-  --ink-bg: #171717;
-  --ink-bg-raised: #202124;
-  --paper-on-ink: #e8eaed;
-  --muted-on-ink: #9aa0a6;
-  --line-on-ink: #3c4043;
-
-  --accent: #8ab4f8;
-  --accent-soft: #1a3659;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -89,6 +76,9 @@
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --color-on-accent: var(--on-accent);
 
   /* Type scale. Small 14, body 18 (text-lg), H3 24, H2 36-40, H1 56-64. */
   --text-2xs: 0.6875rem;
@@ -106,8 +96,7 @@
   --text-3xl--line-height: 1.15;
   --text-4xl--line-height: 1.1;
   --text-5xl--line-height: 1.05;
-  /* Links on the always-dark footer band use the dark-mode blue. */
-  --color-accent-on-ink: #8ab4f8;
+  --color-accent-on-ink: var(--accent);
 
   /* One curve + duration for every `transition-*` utility. */
   --default-transition-duration: var(--duration-base);
@@ -138,34 +127,72 @@ body {
   font-size: var(--text-lg);
   line-height: 1.6;
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv01";
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--paper-raised);
+  color: var(--on-accent);
 }
 
-/* Display headings: same family as body text, semibold, 1.15 leading. */
+/* Display headings: tight, medium weight sans. One word per heading can be
+   wrapped in <em> to switch it to the italic serif. */
 /* Helper classes live in the components layer so Tailwind utilities on the
    same element (text-muted-on-ink, leading-snug, ...) can override them. */
 @layer components {
   .font-display {
     font-family: var(--font-display), system-ui, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    letter-spacing: -0.035em;
     line-height: 1.15;
   }
+  :is(h1, h2, h3, .font-display) em {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding-right: 0.04em; /* italic overhang */
+  }
 
-  /* Eyebrow / mono label */
+  /* Small mono label, lowercase, like a log line. */
   .label {
     font-family: var(--font-mono), monospace;
     font-size: var(--text-xs);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
     color: var(--muted);
+  }
+
+  /* Section tag: a glass pill with a glowing accent dot. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.035);
+    padding: 0.3rem 0.75rem;
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+  .pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* Smoked-glass card. */
+  .glass {
+    background: var(--glass), var(--glass-solid);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
   /* Container helper */
@@ -194,6 +221,49 @@ body {
   scroll-margin-top: 5rem;
 }
 
+/* Hero entrance: CSS only, so it plays before hydration. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.rise {
+  animation: rise 900ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+/* Headline variant: visible from the first paint (so it can count as the
+   page's largest paint), it just sharpens out of a blur as it settles. */
+@keyframes rise-text {
+  from {
+    transform: translateY(12px);
+    filter: blur(10px);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+.rise-text {
+  animation: rise-text 1000ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Soft pulse for "live" dots. */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
 /* Reduced motion: no smooth scroll, no transitions, no animation. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -217,9 +287,9 @@ body {
     border-radius: 2px;
   }
 
-  /* On the dark footer band the blue ring is too faint; use the light ink. */
-  footer :where(a, button):focus-visible {
-    outline-color: var(--paper-on-ink);
+  /* The contact card is accent-filled, so its ring uses the dark ink. */
+  .on-accent :where(a, button):focus-visible {
+    outline-color: var(--on-accent);
   }
 }
 
@@ -273,29 +343,16 @@ body {
   margin-bottom: 0;
 }
 
-/* Hint native UI (scrollbars, form controls) to match the theme */
-:root {
-  color-scheme: light;
-}
-.dark {
-  color-scheme: dark;
-}
-
-/* Increase Contrast (OS setting): stronger secondary text and hairlines. */
+/* Increase Contrast (OS setting): stronger secondary text and hairlines,
+   and solid cards instead of glass. */
 @media (prefers-contrast: more) {
   :root {
-    --ink-soft: #202124;
-    --muted: #3c4043;
-    --line: #9aa0a6;
-    --line-strong: #5f6368;
-    --accent: #174ea6;
-  }
-  .dark {
-    --ink-soft: #f1f3f4;
-    --muted: #dadce0;
-    --line: #80868b;
-    --line-strong: #bdc1c6;
-    --accent: #aecbfa;
+    --ink-soft: #e6e4de;
+    --muted: #c2c0b9;
+    --line: rgb(255 255 255 / 0.35);
+    --line-strong: rgb(255 255 255 / 0.55);
+    --accent: #ff7a54;
+    --glass-solid: #141416;
   }
 }
 
@@ -305,8 +362,7 @@ body {
  * ------------------------------------------------------------------ */
 @media print {
   /* Always print light, even if dark mode is on */
-  :root,
-  .dark {
+  :root {
     --paper: #ffffff;
     --paper-raised: #ffffff;
     --ink: #111111;

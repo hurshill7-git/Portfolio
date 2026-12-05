@@ -20,12 +20,12 @@ export default function AboutPage() {
       <Container className="py-20 md:py-28">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
-            <Reveal>
-              <p className="label mb-4">About</p>
-              <h1 className="font-display text-4xl text-ink">
-                I design experiences that respect people&apos;s time.
+            <div>
+              <p className="pill rise mb-6">About</p>
+              <h1 className="rise-text font-display text-5xl text-ink">
+                I design experiences that respect people&apos;s <em>time.</em>
               </h1>
-            </Reveal>
+            </div>
             <div className="mt-8 space-y-5">
               {bio.map((p, i) => (
                 <Reveal key={i} delay={i * 0.08}>
@@ -117,7 +117,7 @@ export default function AboutPage() {
       <section className="border-t border-line py-20 md:py-28">
         <Container>
           <Reveal>
-            <p className="label mb-3">Beyond product</p>
+            <p className="pill mb-5">Beyond product</p>
             <h2 className="max-w-2xl font-display text-3xl text-ink">
               The visual craft I bring to everything else.
             </h2>

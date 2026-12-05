@@ -25,7 +25,7 @@ export function Section({
     <section className="border-t border-line py-16 md:py-24">
       {(eyebrow || title) && (
         <div className="mb-8 md:mb-10">
-          {eyebrow && <p className="label mb-3">{eyebrow}</p>}
+          {eyebrow && <p className="pill mb-5">{eyebrow}</p>}
           {title && (
             <h2 className="font-display text-2xl text-ink md:text-3xl">
               {title}

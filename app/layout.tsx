@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
-import { Roboto, Roboto_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { ConsoleGreeting } from "@/components/interactions/ConsoleGreeting";
+import { Aurora } from "@/components/ui/Aurora";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  // Variable font: gives the 600 (semibold) headings plus 400 body.
   display: "swap",
 });
 
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Italic serif for the one accent word in a heading.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
   display: "swap",
 });
 
@@ -50,8 +60,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs before paint to set the theme class and avoid a flash of the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&m)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+export const viewport = { themeColor: "#0a0a0b", colorScheme: "dark" };
 
 export default function RootLayout({
   children,
@@ -59,24 +68,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${roboto.variable} ${robotoMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="flex min-h-full flex-col">
+        <Aurora />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-on-accent"
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Nav />
+          <main id="main" className="relative flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
         <ConsoleGreeting />
         <Analytics />
       </body>

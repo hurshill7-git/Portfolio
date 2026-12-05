@@ -4,9 +4,9 @@ import type { WorkMeta } from "@/lib/work";
 import { cn } from "@/lib/cn";
 
 /**
- * Homepage work card: cover, title, the one-line problem, one real number,
- * and a "Read the story" cue. `lg` is the wide featured row, `sm` the
- * smaller side-project card.
+ * Homepage work card on smoked glass: cover, title, the one-line problem,
+ * one real number, and a "Read the story" cue. `lg` is the wide featured
+ * row, `sm` the smaller side-project card.
  */
 export function StoryCard({
   work,
@@ -26,8 +26,9 @@ export function StoryCard({
   return (
     <article
       className={cn(
-        "group relative rounded-xl outline-offset-8 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-accent",
-        lg && "md:grid md:grid-cols-12 md:items-center md:gap-12",
+        "glass group relative h-full rounded-2xl p-2.5 transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_0_80px_-30px_var(--accent)] md:p-3",
+        "outline-offset-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-accent",
+        lg && "md:grid md:grid-cols-12 md:items-center md:gap-4",
       )}
     >
       <div className={cn(lg && "md:col-span-7")}>
@@ -41,15 +42,15 @@ export function StoryCard({
               ? "(min-width: 1200px) 680px, (min-width: 768px) 58vw, 100vw"
               : "(min-width: 1200px) 370px, (min-width: 768px) 33vw, 100vw"
           }
-          className="border border-line transition-transform group-hover:-translate-y-1"
+          className="border border-line [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-[var(--ease-out-expo)] group-hover:[&_img]:scale-[1.03]"
         />
       </div>
 
-      <div className={cn("mt-6", lg && "md:col-span-5 md:mt-0")}>
+      <div className={cn("px-3 pb-4 pt-6", lg && "md:col-span-5 md:px-6 md:py-6")}>
         {titleSub && <p className="label">{titleSub}</p>}
         <h3
           className={cn(
-            "mt-2 font-display text-ink transition-colors group-hover:text-accent",
+            "mt-2 font-display text-ink",
             lg ? "text-3xl" : "text-2xl",
           )}
         >
@@ -65,7 +66,7 @@ export function StoryCard({
             {work.cardChips.map((c) => (
               <li
                 key={c}
-                className="rounded-full border border-line bg-paper-raised px-3 py-1 text-sm text-ink-soft"
+                className="rounded-full border border-line bg-white/[0.035] px-3 py-1 text-xs text-ink-soft"
               >
                 {c}
               </li>
@@ -85,19 +86,24 @@ export function StoryCard({
         {work.cardNumber && (
           <p
             className={cn(
-              "mt-4 font-semibold text-ink",
-              lg ? "text-xl" : "text-base",
+              "mt-5 flex items-center gap-3 border-t border-line pt-5 font-medium text-ink",
+              lg ? "text-lg" : "text-base",
             )}
           >
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]"
+            />
             {work.cardNumber}
           </p>
         )}
         {/* Visual cue only; the title link above is what screen readers get. */}
         <span
           aria-hidden="true"
-          className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
         >
-          Read the story <span>→</span>
+          Read the story
+          <span className="transition-transform group-hover:translate-x-1">→</span>
         </span>
       </div>
     </article>
