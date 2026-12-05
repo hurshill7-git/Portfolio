@@ -175,12 +175,12 @@ body {
     box-decoration-break: clone;
     animation: chrome-flow 9s ease-in-out infinite alternate;
   }
-  /* On the orange contact card: dark gunmetal, same motion. */
+  /* On the orange contact card: plain italic, no chrome. */
   .on-accent :is(h1, h2, h3, .font-display) em {
-    background-image:
-      radial-gradient(ellipse 35% 55% at 50% 50%, rgb(255 255 255 / 0.18), transparent 70%),
-      linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.22) 50%, transparent 62%),
-      linear-gradient(176deg, #34363c 0%, #0a0a0b 40%, #3b3d44 58%, #121316 80%, #2a2b30 100%);
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
   }
 
   /* Small mono label, lowercase, like a log line. */
