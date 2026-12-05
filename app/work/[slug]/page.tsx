@@ -49,11 +49,13 @@ export default async function CaseStudyPage({
     <article>
       <CaseHero work={work} />
 
-      <Container className="py-4">
+      <Container className="py-12">
         <div className="max-w-3xl">
-          <p className="border-l-2 border-accent py-2 pl-5 font-display text-2xl leading-snug text-ink">
-            {work.summary}
-          </p>
+          {work.impact && (
+            <p className="max-w-[65ch] border-l-2 border-accent py-2 pl-5 font-display text-2xl leading-snug text-ink">
+              {work.impact}
+            </p>
+          )}
           <MDXRemote source={work.content} components={mdxComponents} />
         </div>
       </Container>

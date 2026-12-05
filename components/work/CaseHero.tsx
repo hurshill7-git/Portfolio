@@ -14,7 +14,42 @@ function MetaItem({ label, value }: { label: string; value?: string }) {
   );
 }
 
-/** Top-of-page header for a case study: title, meta strip, cover, metrics. */
+/** "The story in 30 seconds": problem, role, the key call, outcome. */
+function StoryBlock({ story }: { story: NonNullable<Work["story"]> }) {
+  const rows = [
+    { label: "The problem", value: story.problem },
+    { label: "My role", value: story.role },
+    { label: "The call that mattered", value: story.call },
+    { label: "The outcome", value: story.outcome },
+  ];
+  return (
+    <section
+      aria-labelledby="story-heading"
+      className="mt-12 rounded-xl border border-line bg-paper-raised p-6 md:p-10"
+    >
+      <h2 id="story-heading" className="label">
+        The story in 30 seconds
+      </h2>
+      <dl className="mt-6 grid gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
+        {rows.map((r) => (
+          <div key={r.label}>
+            <dt className="text-sm font-semibold uppercase tracking-[0.06em] text-accent">
+              {r.label}
+            </dt>
+            <dd className="mt-2 max-w-[65ch] text-lg leading-[1.6] text-ink">
+              {r.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/**
+ * Top of a case study, in reading order: title and one-line summary, the
+ * story in 30 seconds, key stats, project facts, then the hero image.
+ */
 export function CaseHero({ work }: { work: Work }) {
   const [titleMain, titleSub] = work.title.split(": ");
 
@@ -34,19 +69,14 @@ export function CaseHero({ work }: { work: Work }) {
           )}
         </h1>
 
-        {work.impact && (
-          <p className="mt-6 max-w-2xl text-lg text-ink-soft">{work.impact}</p>
-        )}
+        <p className="mt-6 max-w-[65ch] text-lg leading-[1.6] text-ink-soft">
+          {work.summary}
+        </p>
 
-        <dl className="mt-12 grid grid-cols-2 gap-8 border-t border-line pt-8 md:grid-cols-4">
-          <MetaItem label="Role" value={work.role} />
-          <MetaItem label="Team" value={work.team} />
-          <MetaItem label="Timeline" value={work.timeline} />
-          <MetaItem label="Platform" value={work.platform} />
-        </dl>
+        {work.story && <StoryBlock story={work.story} />}
 
         {work.metrics && work.metrics.length > 0 && (
-          <dl className="mt-8 grid grid-cols-2 gap-8 border-t border-line pt-8 md:grid-cols-3">
+          <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-3">
             {work.metrics.map((m) => (
               <div key={m.label}>
                 <dt className="font-display text-4xl text-ink">{m.value}</dt>
@@ -55,6 +85,13 @@ export function CaseHero({ work }: { work: Work }) {
             ))}
           </dl>
         )}
+
+        <dl className="mt-12 grid grid-cols-2 gap-8 border-t border-line pt-8 md:grid-cols-4">
+          <MetaItem label="Role" value={work.role} />
+          <MetaItem label="Team" value={work.team} />
+          <MetaItem label="Timeline" value={work.timeline} />
+          <MetaItem label="Platform" value={work.platform} />
+        </dl>
       </Container>
 
       <Container>
@@ -63,13 +100,12 @@ export function CaseHero({ work }: { work: Work }) {
         ) : (
           <ExpandableFrame
             src={work.cover || undefined}
-            alt={`${work.title} cover`}
+            alt={`${work.title}: cover image`}
             aspect="wide"
             priority
-            parallax
             revealOn="container"
             label={`${work.client ?? work.slug} hero cover`}
-            sizes="(min-width: 1216px) 1216px, 100vw"
+            sizes="(min-width: 1200px) 1200px, 100vw"
           />
         )}
       </Container>

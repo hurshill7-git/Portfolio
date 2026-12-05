@@ -20,7 +20,7 @@ export default function HomePage() {
       <Hero />
 
       {/* About teaser */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-3">
@@ -55,7 +55,7 @@ export default function HomePage() {
       </section>
 
       {/* Selected work */}
-      <Container as="section" className="border-t border-line py-20 md:py-28">
+      <Container as="section" className="border-t border-line py-16 md:py-28">
         <SectionHeading
           eyebrow="Selected work"
           title="Work I'd show you over coffee"
@@ -78,7 +78,7 @@ export default function HomePage() {
       <Testimonials />
 
       {/* Toolkit */}
-      <section className="border-t border-line py-20 md:py-28">
+      <section className="border-t border-line py-16 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
             <Reveal className="md:col-span-3">

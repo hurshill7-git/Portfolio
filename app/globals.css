@@ -25,22 +25,25 @@
   --muted-on-ink: #9aa0a6;
   --line-on-ink: #3c4043;
 
-  /* Accent */
-  --accent: #1a73e8;
+  /* Accent (Google blue 700: 5.3:1 on white, passes AA for body text) */
+  --accent: #1967d2;
   --accent-soft: #e8f0fe;
 
-  /* Easing for the handful of plain hover-state transitions left in the
-     system (border/color/shadow on :hover) — no ambient or scroll-driven
-     motion anywhere. */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Motion: one curve, three durations, nothing over 250ms. Only used for
+     state changes (hover, focus, open/close). No ambient or scroll motion. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: var(--ease-standard); /* legacy alias */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
 
   /* Typography */
   --font-display: var(--font-sans);
   --font-sans: var(--font-roboto);
   --font-mono: var(--font-roboto-mono);
 
-  /* Layout */
-  --container: 76rem; /* 1216px */
+  /* Layout (8px grid) */
+  --container: 75rem; /* 1200px */
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
 
@@ -87,17 +90,22 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 
-  /* Fluid type scale */
+  /* Type scale. Small 14, body 18 (text-lg), H3 24, H2 36-40, H1 56-64. */
   --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-  --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  --text-4xl: clamp(2.6rem, 1.6rem + 4.4vw, 5rem);
-  --text-5xl: clamp(3.2rem, 1.6rem + 7vw, 7.5rem);
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.875rem, 1.4rem + 1.2vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 2.8vw, 4rem);
+  --text-5xl: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
+
+  /* One curve + duration for every `transition-*` utility. */
+  --default-transition-duration: var(--duration-base);
+  --default-transition-timing-function: var(--ease-standard);
+  --ease-standard: var(--ease-standard);
 }
 
 /* ------------------------------------------------------------------ *
@@ -115,6 +123,8 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
+  font-size: var(--text-lg);
+  line-height: 1.6;
   font-family: var(--font-sans), system-ui, sans-serif;
   font-feature-settings: "ss01", "cv01";
   text-rendering: optimizeLegibility;
@@ -126,12 +136,31 @@ body {
   color: var(--paper-raised);
 }
 
-/* Display headings — same family as body text, just bold and tight. */
+/* Display headings: same family as body text, semibold, 1.15 leading. */
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+/* Anchored sections clear the sticky header when jumped to. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Reduced motion: no smooth scroll, no transitions, no animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* Eyebrow / mono label */
@@ -162,8 +191,10 @@ body {
    separated by a hairline, with the bold lead-in promoted to a kicker. */
 .decision-body p {
   margin: 0;
-  padding-block: 1rem;
-  font-size: var(--text-base);
+  padding-block: 1.25rem;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  max-width: 65ch;
   border-top: 1px solid var(--line);
 }
 .decision-body p:first-child {
@@ -172,11 +203,11 @@ body {
 }
 .decision-body strong:first-child {
   display: block;
-  margin-bottom: 0.4rem;
-  font-family: var(--font-mono), monospace;
-  font-size: var(--text-2xs);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
 }

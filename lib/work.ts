@@ -27,8 +27,17 @@ export type WorkFrontmatter = {
   /** Featured studies appear on the home page; lower order = earlier. */
   featured?: boolean;
   order?: number;
-  /** Optional one-line impact statement for the hero. */
+  /** Optional one-line impact statement, shown under the hero image. */
   impact?: string;
+  /** "The story in 30 seconds" block at the top of the case study. */
+  story?: { problem: string; role: string; call: string; outcome: string };
+  /** Home card copy: the one-line problem and one real number. */
+  cardProblem?: string;
+  cardNumber?: string;
+  /** Home grouping: lead product stories vs builder side projects. */
+  group?: "product" | "builder";
+  /** First-person "why this mattered to me" paragraph (Harshil writes it). */
+  whyItMattered?: string;
   /** Set false to hide from listings while drafting. */
   published?: boolean;
 };

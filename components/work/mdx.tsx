@@ -2,6 +2,7 @@ import { Children, isValidElement } from "react";
 import type { MDXComponents } from "mdx/types";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Carousel } from "@/components/work/Carousel";
 import { cn } from "@/lib/cn";
@@ -19,7 +20,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-line py-14 md:py-20">
+    <section className="border-t border-line py-16 md:py-24">
       {(eyebrow || title) && (
         <div className="mb-8 md:mb-10">
           {eyebrow && <p className="label mb-3">{eyebrow}</p>}
@@ -144,14 +145,7 @@ export function Artifact({
         )}
         {video && (
           <div className="mt-4 w-full overflow-hidden rounded-lg border border-line">
-            <video
-              src={video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="block h-auto w-full"
-            />
+            <LoopVideo src={video} className="block h-auto w-full" />
           </div>
         )}
       </div>
@@ -182,12 +176,8 @@ export function VideoGrid({ children }: { children: React.ReactNode }) {
  */
 export function GridVideo({ src, aspect }: { src: string; aspect: string }) {
   return (
-    <video
+    <LoopVideo
       src={src}
-      autoPlay
-      loop
-      muted
-      playsInline
       style={{ aspectRatio: aspect }}
       className="h-40 rounded-md object-cover sm:h-48"
     />
@@ -260,25 +250,28 @@ export function Decision({
   title: string;
   children: React.ReactNode;
 }) {
+  // One large number, a bold title, then labeled What / Why / Tradeoff /
+  // Result rows. The number is shown once (it used to be repeated as a faint
+  // watermark, which read as "03 03").
   return (
-    <div className="group relative my-8 overflow-hidden rounded-xl border border-line bg-paper-raised p-6 transition-colors duration-300 ease-[var(--ease-out-expo)] hover:border-accent/50 md:p-8">
-      {n && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-6 right-2 select-none font-display text-[7rem] leading-none text-accent opacity-[0.05] transition-opacity duration-300 ease-[var(--ease-out-expo)] group-hover:opacity-[0.1] md:text-[9rem]"
-        >
-          {n}
-        </span>
-      )}
-      <div className="relative mb-5 flex items-center gap-4">
+    <div className="my-10 rounded-xl border border-line bg-paper-raised p-6 md:p-10">
+      <div className="flex flex-col gap-4 md:flex-row md:gap-10">
         {n && (
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-paper font-mono text-sm text-accent">
+          <span
+            aria-hidden="true"
+            className="shrink-0 font-display text-5xl leading-none text-accent md:w-20"
+          >
             {n}
           </span>
         )}
-        <h3 className="font-display text-xl text-ink md:text-2xl">{title}</h3>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-2xl text-ink">
+            {n && <span className="sr-only">Decision {n}: </span>}
+            {title}
+          </h3>
+          <div className="decision-body mt-6">{children}</div>
+        </div>
       </div>
-      <div className="decision-body relative">{children}</div>
     </div>
   );
 }
@@ -356,13 +349,11 @@ export function Step({
         className={cn(
           "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
           "border border-line-strong bg-paper font-mono text-sm text-accent",
-          "transition-colors duration-300 ease-[var(--ease-out-expo)]",
-          "group-hover:border-accent group-hover:bg-accent group-hover:text-paper",
         )}
       >
         {n}
       </span>
-      <div className="min-w-0 flex-1 pt-1.5 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5">
+      <div className="min-w-0 flex-1 pt-1.5">
         <h4 className="font-display text-lg text-ink md:text-xl">{title}</h4>
         <div className="step-body mt-1.5 text-base leading-relaxed text-ink-soft md:text-lg">
           {textChildren}
@@ -432,14 +423,14 @@ const components: MDXComponents = {
     <h3 className="mt-8 text-lg font-medium text-ink" {...props} />
   ),
   p: (props) => (
-    <p className="my-5 text-lg leading-relaxed text-ink-soft" {...props} />
+    <p className="my-5 max-w-[65ch] text-lg leading-[1.6] text-ink-soft" {...props} />
   ),
   ul: (props) => (
-    <ul className="my-5 list-disc space-y-2 pl-5 text-lg text-ink-soft" {...props} />
+    <ul className="my-5 max-w-[65ch] list-disc space-y-2 pl-5 text-lg text-ink-soft" {...props} />
   ),
   ol: (props) => (
     <ol
-      className="my-5 list-decimal space-y-2 pl-5 text-lg text-ink-soft"
+      className="my-5 max-w-[65ch] list-decimal space-y-2 pl-5 text-lg text-ink-soft"
       {...props}
     />
   ),

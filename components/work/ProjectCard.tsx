@@ -31,7 +31,7 @@ export function ProjectCard({
           priority={priority}
           parallax={size === "lg"}
           label={`${work.client ?? work.slug} cover`}
-          className="transition-[box-shadow] duration-500 ease-[var(--ease-out-expo)] group-hover:shadow-[0_24px_60px_-32px_rgba(0,0,0,0.35)]"
+          className="border border-line transition-transform group-hover:-translate-y-1"
         />
         {titleSub && (
           <span className="absolute right-3 top-3 z-10 rounded-full border border-white/15 bg-ink-bg/70 px-3 py-1 font-mono text-2xs uppercase tracking-wider text-paper-on-ink backdrop-blur-sm">

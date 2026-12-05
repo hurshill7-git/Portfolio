@@ -10,7 +10,7 @@ import "./globals.css";
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  // Variable font: gives the 600 (semibold) headings plus 400 body.
   display: "swap",
 });
 

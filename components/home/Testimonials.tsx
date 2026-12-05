@@ -7,7 +7,7 @@ export function Testimonials() {
   if (featuredTestimonials.length === 0) return null;
 
   return (
-    <section className="border-t border-line py-20 md:py-28">
+    <section className="border-t border-line py-16 md:py-28">
       <Container>
         <SectionHeading
           eyebrow="What people say"

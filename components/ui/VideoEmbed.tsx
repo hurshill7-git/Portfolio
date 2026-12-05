@@ -53,12 +53,12 @@ export function VideoEmbed({
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <span className="absolute inset-0 bg-black/20 transition-colors duration-300 group-hover:bg-black/10" />
+          <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/10" />
           <span
             className={cn(
               "absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2",
               "items-center justify-center rounded-full bg-paper/95 text-ink shadow-[0_12px_40px_-8px_rgba(0,0,0,0.5)]",
-              "transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-110",
+              "transition-transform group-hover:scale-105",
             )}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
