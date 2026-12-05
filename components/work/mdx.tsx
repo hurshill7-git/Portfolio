@@ -6,6 +6,7 @@ import { LoopVideo } from "@/components/ui/LoopVideo";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Carousel } from "@/components/work/Carousel";
 import { cn } from "@/lib/cn";
+import { testimonials } from "@/lib/testimonials";
 
 /* ---- Case-study building blocks (usable inside MDX) ---------------- */
 
@@ -228,6 +229,26 @@ export function InPlainTerms({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * A peer testimonial pulled from lib/testimonials by name, so the quote,
+ * name and role stay verbatim and in one place.
+ */
+export function PullQuote({ name }: { name: string }) {
+  const t = testimonials.find((x) => x.name === name);
+  if (!t) return null;
+  return (
+    <figure className="my-12 border-l-2 border-accent pl-6">
+      <blockquote className="max-w-[60ch] font-display text-2xl leading-snug text-ink">
+        &ldquo;{t.quote}&rdquo;
+      </blockquote>
+      <figcaption className="mt-4 text-sm text-muted">
+        <span className="font-medium text-ink">{t.name}</span>
+        {t.role && <>, {t.role}</>}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Highlighted aside / key insight. */
 export function Callout({ children }: { children: React.ReactNode }) {
   return (
@@ -409,6 +430,7 @@ const components: MDXComponents = {
   GridVideo,
   BeforeAfter,
   Callout,
+  PullQuote,
   InPlainTerms,
   Decision,
   ProcessSteps,
