@@ -101,6 +101,13 @@
   --text-3xl: clamp(1.875rem, 1.4rem + 1.2vw, 2.5rem);
   --text-4xl: clamp(2.25rem, 1.5rem + 2.8vw, 4rem);
   --text-5xl: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
+  /* Headline leading 1.1 to 1.25 (utilities now win over .font-display). */
+  --text-2xl--line-height: 1.25;
+  --text-3xl--line-height: 1.15;
+  --text-4xl--line-height: 1.1;
+  --text-5xl--line-height: 1.05;
+  /* Links on the always-dark footer band use the dark-mode blue. */
+  --color-accent-on-ink: #8ab4f8;
 
   /* One curve + duration for every `transition-*` utility. */
   --default-transition-duration: var(--duration-base);
@@ -111,8 +118,13 @@
 /* ------------------------------------------------------------------ *
  * Base
  * ------------------------------------------------------------------ */
-* {
-  border-color: var(--line);
+/* Default hairline colour, in the base layer so border-* utilities win. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
 }
 
 html {
@@ -137,11 +149,44 @@ body {
 }
 
 /* Display headings: same family as body text, semibold, 1.15 leading. */
-.font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+/* Helper classes live in the components layer so Tailwind utilities on the
+   same element (text-muted-on-ink, leading-snug, ...) can override them. */
+@layer components {
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  /* Eyebrow / mono label */
+  .label {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Container helper */
+  .container-x {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Link with a plain underline that appears on hover */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size var(--duration-base) var(--ease-standard);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
 }
 
 /* Anchored sections clear the sticky header when jumped to. */
@@ -163,33 +208,19 @@ body {
   }
 }
 
-/* Eyebrow / mono label */
-.label {
-  font-family: var(--font-mono), monospace;
-  font-size: var(--text-2xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+/* Focus ring, keyboard accessible. In the base layer so a component can
+   override it with utilities (e.g. the story card draws one ring itself). */
+@layer base {
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 
-/* Focus ring — keyboard accessible */
-:where(a, button, input, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* On the dark footer band the blue ring is too faint; use the light ink. */
-footer :where(a, button):focus-visible {
-  outline-color: var(--paper-on-ink);
-}
-
-/* Container helper */
-.container-x {
-  width: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* On the dark footer band the blue ring is too faint; use the light ink. */
+  footer :where(a, button):focus-visible {
+    outline-color: var(--paper-on-ink);
+  }
 }
 
 /* Decision cards: each **Label.** paragraph becomes its own labeled row,
@@ -214,7 +245,7 @@ footer :where(a, button):focus-visible {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink); /* accent is reserved for things you can click */
 }
 
 /* Artifact rows: drop the auto-wrapped paragraph's default margin so the
@@ -250,32 +281,21 @@ footer :where(a, button):focus-visible {
   color-scheme: dark;
 }
 
-/* Link with a plain underline that appears on hover */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.2s ease-out;
-}
-.link-underline:hover {
-  background-size: 100% 1px;
-}
-
-/* ------------------------------------------------------------------ *
- * Reduced motion — disable transitions/animations & smooth scroll
- * ------------------------------------------------------------------ */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Increase Contrast (OS setting): stronger secondary text and hairlines. */
+@media (prefers-contrast: more) {
+  :root {
+    --ink-soft: #202124;
+    --muted: #3c4043;
+    --line: #9aa0a6;
+    --line-strong: #5f6368;
+    --accent: #174ea6;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .dark {
+    --ink-soft: #f1f3f4;
+    --muted: #dadce0;
+    --line: #80868b;
+    --line-strong: #bdc1c6;
+    --accent: #aecbfa;
   }
 }
 

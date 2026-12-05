@@ -21,13 +21,13 @@ function StoryBlock({ rows }: { rows: { label: string; value: string }[] }) {
       aria-labelledby="story-heading"
       className="mt-12 rounded-xl border border-line bg-paper-raised p-6 md:p-10"
     >
-      <h2 id="story-heading" className="label">
+      <h2 id="story-heading" className="font-display text-xl text-ink">
         The story in 30 seconds
       </h2>
       <dl className="mt-6 grid gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
         {rows.map((r) => (
           <div key={r.label}>
-            <dt className="text-sm font-semibold uppercase tracking-[0.06em] text-accent">
+            <dt className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">
               {r.label}
             </dt>
             <dd className="mt-2 max-w-[65ch] text-lg leading-[1.6] text-ink">

@@ -14,7 +14,9 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
-    href.startsWith("/") && !href.includes("#") && pathname.startsWith(href);
+    href === "/#work"
+      ? pathname.startsWith("/work")
+      : href.startsWith("/") && !href.includes("#") && pathname.startsWith(href);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper">
@@ -39,7 +41,8 @@ export function Nav() {
                 aria-label={item.aria}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "link-underline text-sm",
+                  // py-3 gives a ~40px hit area without changing the look.
+                  "link-underline inline-flex items-center bg-origin-content py-3 text-sm",
                   isActive(item.href) ? "text-ink" : "text-muted hover:text-ink",
                 )}
               >

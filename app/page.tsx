@@ -52,7 +52,7 @@ export default function HomePage() {
               href="/work"
               className="link-underline text-sm text-muted hover:text-ink"
             >
-              View all work ↗
+              View all work →
             </Link>
           </div>
 

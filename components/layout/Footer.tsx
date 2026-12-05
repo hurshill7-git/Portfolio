@@ -16,20 +16,21 @@ export function Footer() {
             {/* TODO(Harshil): confirm before publishing the line "Open to senior product design roles. Say hello at hurshill7@gmail.com." (you currently work at 314e). If yes, add it here as a <p>. */}
             <a
               href={`mailto:${site.email}`}
-              className="font-display break-words text-2xl leading-[1.1] text-paper-on-ink transition-colors hover:text-accent sm:text-4xl sm:leading-[0.95]"
+              className="font-display break-words text-2xl leading-[1.1] text-paper-on-ink transition-colors hover:text-accent-on-ink sm:text-4xl sm:leading-[0.95]"
             >
               {site.email}
             </a>
           </div>
 
-          <div className="flex flex-col gap-3">
+          {/* No gap: each link's py-3 already spaces them (44px rows). */}
+          <div className="flex flex-col items-start">
             {socialLinks.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target={s.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="link-underline text-sm text-muted-on-ink hover:text-paper-on-ink"
+                className="link-underline inline-flex items-center bg-origin-content py-3 text-sm text-muted-on-ink hover:text-paper-on-ink"
               >
                 {s.label} ↗
               </a>
@@ -43,14 +44,14 @@ export function Footer() {
             {site.location}.
           </p>
           <nav className="flex gap-6">
-            <Link href="/" className="hover:text-paper-on-ink">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-paper-on-ink">
               Home
             </Link>
             {nav.filter((item) => item.label !== "Contact").map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-paper-on-ink"
+                className="inline-flex min-h-11 items-center hover:text-paper-on-ink"
               >
                 {item.label}
               </Link>

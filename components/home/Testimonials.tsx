@@ -28,7 +28,7 @@ export function Testimonials() {
 function QuoteCard({ testimonial: t }: { testimonial: Testimonial }) {
   return (
     <figure className="flex h-full flex-col justify-between rounded-xl border border-line bg-paper-raised p-6 md:p-8">
-      <blockquote className="text-lg leading-snug text-ink">
+      <blockquote className="text-lg leading-[1.5] text-ink">
         &ldquo;{t.quote}&rdquo;
       </blockquote>
       <figcaption className="mt-6">

@@ -134,7 +134,7 @@ export function Artifact({
 
   return (
     <div className="flex gap-4 md:gap-5">
-      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong bg-paper font-mono text-xs text-accent">
+      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong bg-paper font-mono text-xs text-ink">
         {n}
       </span>
       <div className="artifact-body min-w-0 flex-1">
@@ -281,7 +281,7 @@ export function Decision({
         {n && (
           <span
             aria-hidden="true"
-            className="shrink-0 font-display text-5xl leading-none text-accent md:w-20"
+            className="shrink-0 font-display text-5xl leading-none text-muted md:w-20"
           >
             {n}
           </span>
@@ -370,7 +370,7 @@ export function Step({
       <span
         className={cn(
           "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-          "border border-line-strong bg-paper font-mono text-sm text-accent",
+          "border border-line-strong bg-paper font-mono text-sm text-ink",
         )}
       >
         {n}

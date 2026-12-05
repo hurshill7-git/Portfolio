@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -8,12 +9,28 @@ import { cn } from "@/lib/cn";
  * hydration mismatch and no need to read theme state in React.
  */
 export function ThemeToggle({ className }: { className?: string }) {
+  // With no saved choice, follow the system appearance live.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => {
+      try {
+        if (localStorage.getItem("theme")) return;
+      } catch {}
+      document.documentElement.classList.toggle("dark", e.matches);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   function toggle() {
     const isDark = document.documentElement.classList.toggle("dark");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
+      // Toggling back to the system's appearance clears the override.
+      if (isDark === systemDark) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", isDark ? "dark" : "light");
     } catch {
-      // localStorage unavailable (private mode) — toggle still works for the session.
+      // localStorage unavailable (private mode): toggle still works for the session.
     }
   }
 

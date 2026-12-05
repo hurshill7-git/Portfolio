@@ -42,7 +42,7 @@ export function Carousel({
               <path d="M9 6l6 6-6 6" />
             </svg>
           </button>
-          <div className="absolute inset-x-3 bottom-3 flex gap-1.5">
+          <div className="absolute inset-x-3 bottom-1 flex gap-1.5">
             {images.map((img, i) => (
               <button
                 key={img.src}
@@ -50,14 +50,17 @@ export function Carousel({
                 aria-label={`Go to image ${i + 1}`}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
-                className="h-[3px] flex-1 overflow-hidden rounded-full bg-paper/40"
+                // 24px-tall hit area; the visible bar stays 3px.
+                className="flex h-6 flex-1 items-center"
               >
-                <span
-                  className={cn(
-                    "block h-full rounded-full bg-paper",
-                    i === index ? "w-full" : "w-0",
-                  )}
-                />
+                <span className="block h-[3px] w-full overflow-hidden rounded-full bg-paper/40">
+                  <span
+                    className={cn(
+                      "block h-full rounded-full bg-paper",
+                      i === index ? "w-full" : "w-0",
+                    )}
+                  />
+                </span>
               </button>
             ))}
           </div>

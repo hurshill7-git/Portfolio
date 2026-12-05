@@ -37,9 +37,11 @@ export function Hero() {
             <li key={p.text}>
               <Link
                 href={p.href}
-                className="block rounded-full border border-line bg-paper-raised px-3 py-1.5 text-sm text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                // Trailing arrow marks these as links (the card chips are not).
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-raised px-3 py-1.5 text-sm text-ink-soft transition-colors hover:border-ink hover:text-ink"
               >
                 {p.text}
+                <span aria-hidden="true" className="text-muted">→</span>
               </Link>
             </li>
           ))}

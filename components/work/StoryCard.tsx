@@ -20,11 +20,13 @@ export function StoryCard({
   const [titleMain, titleSub] = work.title.split(": ");
   const lg = size === "lg";
 
+  // The whole card is clickable, but only the title is the link, so screen
+  // readers hear a short name. Its ::after stretches over the card; the
+  // focus ring is drawn on the card.
   return (
-    <Link
-      href={`/work/${work.slug}`}
+    <article
       className={cn(
-        "group block",
+        "group relative rounded-xl outline-offset-8 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-accent",
         lg && "md:grid md:grid-cols-12 md:items-center md:gap-12",
       )}
     >
@@ -51,7 +53,12 @@ export function StoryCard({
             lg ? "text-3xl" : "text-2xl",
           )}
         >
-          {titleMain}
+          <Link
+            href={`/work/${work.slug}`}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            {titleMain}
+          </Link>
         </h3>
         {work.cardChips && work.cardChips.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Project type">
@@ -85,10 +92,14 @@ export function StoryCard({
             {work.cardNumber}
           </p>
         )}
-        <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent">
-          Read the story <span aria-hidden="true">→</span>
+        {/* Visual cue only; the title link above is what screen readers get. */}
+        <span
+          aria-hidden="true"
+          className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent"
+        >
+          Read the story <span>→</span>
         </span>
       </div>
-    </Link>
+    </article>
   );
 }
