@@ -109,7 +109,8 @@ export function getAllTags(): string[] {
   return Array.from(set).sort();
 }
 
-/** Previous/next case study for end-of-page navigation. */
+/** Previous/next case study for end-of-page navigation. `next` wraps to
+ * the first study, so every page ends with a "Next project". */
 export function getAdjacentWork(slug: string): {
   prev: WorkMeta | null;
   next: WorkMeta | null;
@@ -119,6 +120,6 @@ export function getAdjacentWork(slug: string): {
   if (i === -1) return { prev: null, next: null };
   return {
     prev: i > 0 ? all[i - 1] : null,
-    next: i < all.length - 1 ? all[i + 1] : null,
+    next: all.length > 1 ? all[(i + 1) % all.length] : null,
   };
 }

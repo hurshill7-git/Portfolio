@@ -57,11 +57,24 @@ export default async function CaseStudyPage({
             </p>
           )}
           <MDXRemote source={work.content} components={mdxComponents} />
+
+          {/* "Why this mattered to me": Harshil's own words, set in each
+              study's frontmatter. Hidden until written. */}
+          {work.whyItMattered?.trim() && (
+            <section className="border-t border-line py-16 md:py-24">
+              <h2 className="font-display text-3xl text-ink">
+                Why this mattered to me
+              </h2>
+              <p className="mt-6 max-w-[65ch] text-lg leading-[1.6] text-ink-soft">
+                {work.whyItMattered}
+              </p>
+            </section>
+          )}
         </div>
       </Container>
 
       {/* Prev / next */}
-      <nav className="border-t border-line">
+      <nav aria-label="More case studies" className="border-t border-line">
         <Container className="grid grid-cols-2">
           {prev ? (
             <Link
@@ -81,7 +94,7 @@ export default async function CaseStudyPage({
               href={`/work/${next.slug}`}
               className="group border-l border-line py-10 pl-8 text-right"
             >
-              <span className="label">Next →</span>
+              <span className="label">Next project →</span>
               <span className="mt-2 block font-display text-xl text-ink group-hover:text-accent">
                 {next.title.split(": ")[0]}
               </span>
