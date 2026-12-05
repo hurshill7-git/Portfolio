@@ -13,6 +13,7 @@ export function Footer() {
         <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="label mb-5 text-muted-on-ink">Let&apos;s work together</p>
+            {/* TODO(Harshil): confirm before publishing the line "Open to senior product design roles. Say hello at hurshill7@gmail.com." (you currently work at 314e). If yes, add it here as a <p>. */}
             <a
               href={`mailto:${site.email}`}
               className="font-display break-words text-2xl leading-[1.1] text-paper-on-ink transition-colors hover:text-accent sm:text-4xl sm:leading-[0.95]"

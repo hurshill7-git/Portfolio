@@ -132,20 +132,9 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Contact band */}
-      <section className="border-t border-line py-24 md:py-32">
-        <Container className="text-center">
-          <p className="label mb-6">Available for new work</p>
-          <h2 className="font-display text-4xl text-ink">
-            Got something complex?
-            <br />
-            Let&apos;s make it simple.
-          </h2>
-          <div className="mt-10 flex justify-center">
-            <Button href={`mailto:${site.email}`}>{site.email}</Button>
-          </div>
-        </Container>
-      </section>
+      {/* Contact lives in the footer (id="contact"), directly below. The old
+          "Available for new work" band was removed: it repeated the footer
+          and signalled job-seeking, which Harshil has not confirmed. */}
     </>
   );
 }
