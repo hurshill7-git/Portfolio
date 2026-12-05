@@ -8,7 +8,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-ink-bg text-paper-on-ink">
+    <footer id="contact" className="bg-ink-bg text-paper-on-ink">
       <div className="container-x py-16 md:py-24">
         <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
@@ -45,7 +45,7 @@ export function Footer() {
             <Link href="/" className="hover:text-paper-on-ink">
               Home
             </Link>
-            {nav.map((item) => (
+            {nav.filter((item) => item.label !== "Contact").map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

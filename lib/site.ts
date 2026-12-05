@@ -19,10 +19,13 @@ export const site = {
   },
 } as const;
 
+/** Header links. `aria` is the accessible name (starts with the visible
+ *  label). Work jumps to the homepage work section; Contact to the footer. */
 export const nav = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/resume", label: "Résumé" },
+  { href: "/#work", label: "Work", aria: "Work: selected case studies" },
+  { href: "/about", label: "About", aria: "About me" },
+  { href: "/resume", label: "Resume", aria: "Resume" },
+  { href: "#contact", label: "Contact", aria: "Contact: email and LinkedIn" },
 ] as const;
 
 /** Tools surfaced in the toolkit strip — drawn from the case studies, ordered

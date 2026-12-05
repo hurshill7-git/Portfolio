@@ -179,6 +179,11 @@ body {
   border-radius: 2px;
 }
 
+/* On the dark footer band the blue ring is too faint; use the light ink. */
+footer :where(a, button):focus-visible {
+  outline-color: var(--paper-on-ink);
+}
+
 /* Container helper */
 .container-x {
   width: 100%;
