@@ -128,3 +128,47 @@ export const beyond: BeyondCategory[] = [
 export function getBeyondBySlug(slug: string) {
   return beyond.find((b) => b.slug === slug) ?? null;
 }
+
+/**
+ * Tiles for the "Beyond product" mosaic on /about: real pieces from inside
+ * each gallery (6 per row, 4 rows; mobile shows the first 12). Captions
+ * are the labels already printed on the images; collage crops have none.
+ * `position` is the CSS object-position for the crop.
+ */
+export type MosaicTile = {
+  slug: string;
+  src: string;
+  caption?: string;
+  position?: string;
+};
+
+export const beyondMosaic: MosaicTile[] = [
+  // Row 1
+  { slug: "ux-ui", src: "/beyond/ux-ui/03.png", caption: "Workflow diagram sketch" },
+  { slug: "branding", src: "/beyond/branding/04.png", caption: "Logo elements" },
+  { slug: "photography", src: "/beyond/photography/01.png", position: "50% 8%" },
+  { slug: "mobile-design", src: "/beyond/mobile-design/01.png", caption: "Truman" },
+  { slug: "artworks", src: "/beyond/artworks/01.png", position: "50% 12%" },
+  { slug: "logo-design", src: "/beyond/logo-design/02.png", caption: "Eco-friendly packaging logo" },
+  // Row 2
+  { slug: "static-creative", src: "/beyond/static-creative/01.png", position: "50% 18%" },
+  { slug: "ux-ui", src: "/beyond/ux-ui/11.png", caption: "Workflow diagram" },
+  { slug: "expressive-typography", src: "/beyond/expressive-typography/02.png", caption: "Divide" },
+  { slug: "3d-design", src: "/beyond/3d-design/01.png", position: "0% 0%" },
+  { slug: "branding", src: "/beyond/branding/09.png", caption: "What to avoid" },
+  { slug: "mobile-design", src: "/beyond/mobile-design/06.png", caption: "Wireframes" },
+  // Row 3
+  { slug: "mobile-design", src: "/beyond/mobile-design/12.png", caption: "UI mockup" },
+  { slug: "web-design", src: "/beyond/web-design/02.png", position: "50% 0%" },
+  { slug: "artworks", src: "/beyond/artworks/01.png", position: "50% 62%" },
+  { slug: "ux-ui", src: "/beyond/ux-ui/15.png", caption: "Jeeves homepage" },
+  { slug: "logo-design", src: "/beyond/logo-design/06.png", caption: "Integration platform logo" },
+  { slug: "photography", src: "/beyond/photography/01.png", position: "50% 55%" },
+  // Row 4
+  { slug: "branding", src: "/beyond/branding/23.png", caption: "Social posts" },
+  { slug: "expressive-typography", src: "/beyond/expressive-typography/05.png", caption: "Quit" },
+  { slug: "ux-ui", src: "/beyond/ux-ui/02.png", caption: "Lo-fi wireframe" },
+  { slug: "static-creative", src: "/beyond/static-creative/01.png", position: "50% 80%" },
+  { slug: "3d-design", src: "/beyond/3d-design/01.png", position: "100% 70%" },
+  { slug: "web-design", src: "/beyond/web-design/01.png", position: "50% 0%" },
+];

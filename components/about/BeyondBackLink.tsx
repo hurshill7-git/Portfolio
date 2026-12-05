@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 /**
- * Reads `?from=home|about` (set by `BeyondCarousel`'s card links) so the back
+ * Reads `?from=home|about` (set by the `BeyondMosaic` tile links) so the back
  * link returns to wherever the visitor actually came from. Isolated in its
  * own client component + Suspense boundary at the call site so the rest of
  * the category page can stay statically generated instead of the whole
