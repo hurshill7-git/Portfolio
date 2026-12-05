@@ -21,6 +21,12 @@ const hasResume = fs.existsSync(
 /** Stagger helper for the CSS entrance (see .rise in globals.css). */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
+// Secondary CTA as frosted glass: stronger blur and fill than the default
+// outline button, with a top highlight. `!` so it beats the variant's
+// own bg/blur (cn doesn't merge conflicting classes).
+const frosted =
+  "bg-white/[0.08]! backdrop-blur-xl! backdrop-saturate-150 shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_10px_30px_-12px_rgb(0_0_0/0.7)] hover:bg-white/[0.13]!";
+
 export function Hero() {
   const count = getFeaturedWork().length;
 
@@ -60,11 +66,11 @@ export function Hero() {
           <div className="rise mt-9 flex flex-wrap items-center gap-3" style={d(240)}>
             <Button href="/#work">See my work</Button>
             {hasResume ? (
-              <Button href="/resume.pdf" variant="outline" external>
+              <Button href="/resume.pdf" variant="outline" external className={frosted}>
                 Download resume
               </Button>
             ) : (
-              <Button href="/about" variant="outline">
+              <Button href="/about" variant="outline" className={frosted}>
                 More about me
               </Button>
             )}
