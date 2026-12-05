@@ -50,10 +50,10 @@ export const testimonials: Testimonial[] = [
     featured: true,
   },
   {
-    quote: "Vibe content looks amazing, great work!",
+    quote: "Vibe coded content looks amazing, great work!",
     name: "Pallavi K.",
     role: "Sr. User Experience Designer",
-    topic: "Vibe-coded content",
+    topic: "Vibe coded content",
     featured: true,
   },
 
