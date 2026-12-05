@@ -66,7 +66,7 @@ export function StoryCard({
             {work.cardChips.map((c) => (
               <li
                 key={c}
-                className="rounded-full border border-line bg-white/[0.035] px-3 py-1 text-xs text-ink-soft"
+                className="frost rounded-full border border-line px-3 py-1 text-xs text-ink-soft"
               >
                 {c}
               </li>

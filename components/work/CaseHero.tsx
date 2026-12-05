@@ -58,7 +58,7 @@ export function CaseHero({ work }: { work: Work }) {
             <div className="rise flex flex-wrap items-center gap-2" style={d(60)}>
               {titleSub && <span className="pill">{titleSub}</span>}
               {work.tags.map((t) => (
-                <span key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+                <span key={t} className="frost rounded-full border border-line px-3 py-1 text-xs text-ink-soft">
                   {t}
                 </span>
               ))}

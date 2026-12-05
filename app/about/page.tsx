@@ -3,8 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
-import { BeyondCarousel } from "@/components/about/BeyondCarousel";
-import { bio, beyond } from "@/lib/about";
+import { BeyondShowcase } from "@/components/about/BeyondShowcase";
+import { bio } from "@/lib/about";
 import { experience, skillGroups } from "@/lib/resume";
 import { site } from "@/lib/site";
 
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       {/* Beyond product */}
-      <section className="border-t border-line py-20 md:py-28">
+      <section className="border-t border-line pt-20 md:pt-28">
         <Container>
           <Reveal>
             <p className="pill mb-5">Beyond product</p>
@@ -123,7 +123,9 @@ export default function AboutPage() {
             </h2>
           </Reveal>
         </Container>
-        <BeyondCarousel items={beyond} from="about" />
+        <div className="mt-6 md:mt-8">
+          <BeyondShowcase from="about" />
+        </div>
       </section>
     </>
   );

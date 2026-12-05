@@ -128,3 +128,52 @@ export const beyond: BeyondCategory[] = [
 export function getBeyondBySlug(slug: string) {
   return beyond.find((b) => b.slug === slug) ?? null;
 }
+
+/**
+ * Backgrounds for the "Beyond product" showcase on /about: what's inside
+ * each category, shown behind the covers. Each frame fills the panel; a
+ * frame with several panes lays them out as columns (or a grid with
+ * `cols`), which keeps tall collages and small pieces sharp. Frames cycle
+ * while a category is active.
+ */
+export type BackdropPane = { src: string; position?: string };
+export type BackdropFrame = { panes: BackdropPane[]; cols?: number };
+
+const one = (src: string, position?: string): BackdropFrame => ({ panes: [{ src, position }] });
+const slices = (src: string, positions: string[]): BackdropFrame => ({
+  panes: positions.map((p) => ({ src, position: `50% ${p}` })),
+});
+
+export const beyondBackdrops: Record<string, BackdropFrame[]> = {
+  "ux-ui": [one("/beyond/ux-ui/11.png"), one("/beyond/ux-ui/15.png"), one("/beyond/ux-ui/03.png")],
+  "web-design": [
+    { panes: [{ src: "/beyond/web-design/01.png", position: "50% 0%" }, { src: "/beyond/web-design/02.png", position: "50% 0%" }] },
+    { panes: [{ src: "/beyond/web-design/02.png", position: "50% 14%" }, { src: "/beyond/web-design/01.png", position: "50% 12%" }] },
+  ],
+  "mobile-design": [one("/beyond/mobile-design/01.png"), one("/beyond/mobile-design/10.png"), one("/beyond/mobile-design/12.png")],
+  branding: [one("/beyond/branding/04.png"), one("/beyond/branding/09.png"), one("/beyond/branding/23.png")],
+  "static-creative": [
+    slices("/beyond/static-creative/01.png", ["8%", "42%", "76%"]),
+    slices("/beyond/static-creative/01.png", ["25%", "60%", "94%"]),
+  ],
+  photography: [
+    slices("/beyond/photography/01.png", ["6%", "40%", "74%"]),
+    slices("/beyond/photography/01.png", ["22%", "57%", "92%"]),
+  ],
+  artworks: [
+    slices("/beyond/artworks/01.png", ["8%", "45%", "82%"]),
+    slices("/beyond/artworks/01.png", ["25%", "62%", "98%"]),
+  ],
+  "logo-design": [one("/beyond/logo-design/01.png"), one("/beyond/logo-design/02.png"), one("/beyond/logo-design/06.png")],
+  "expressive-typography": [
+    {
+      cols: 3,
+      panes: Array.from({ length: 9 }, (_, i) => ({
+        src: `/beyond/expressive-typography/${String(i + 1).padStart(2, "0")}.png`,
+      })),
+    },
+  ],
+  "3d-design": [
+    { panes: [{ src: "/beyond/3d-design/01.png", position: "0% 15%" }, { src: "/beyond/3d-design/01.png", position: "100% 75%" }] },
+  ],
+};
