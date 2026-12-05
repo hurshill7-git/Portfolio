@@ -1,37 +1,56 @@
-import Link from "next/link";
-import { site } from "@/lib/site";
+import fs from "node:fs";
+import path from "node:path";
+import { Button } from "@/components/ui/Button";
+
+const proof = [
+  "8 healthcare systems in production (ZSegment)",
+  "3x faster to find message segments (ZSegment)",
+  "15+ in-product help videos (Jeeves)",
+];
+
+// The resume button only appears once /public/resume.pdf exists, so the
+// site never links to a missing file.
+const hasResume = fs.existsSync(
+  path.join(process.cwd(), "public", "resume.pdf"),
+);
 
 export function Hero() {
   return (
     <section className="border-b border-line">
-      <div className="container-x flex min-h-[70vh] flex-col justify-end py-16 md:py-24">
-        <p className="label mb-6">
-          {site.role} · {site.location}
-        </p>
-
-        <h1 className="font-display text-4xl text-ink md:text-5xl">
-          I design the experience, then I build it.
+      <div className="container-x py-16 md:py-28">
+        <h1 className="max-w-4xl font-display text-4xl text-ink">
+          I make dense health-tech software make sense.
         </h1>
 
-        <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-md text-lg text-ink-soft">{site.tagline}</p>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/work"
-              className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
+        <p className="mt-6 max-w-[60ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+          Product designer at 314e. I design the screens clinicians and
+          operators live in, then build the tools and videos that help people
+          use them.
+        </p>
+
+        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Proof points">
+          {proof.map((p) => (
+            <li
+              key={p}
+              className="rounded-full border border-line bg-paper-raised px-3 py-1.5 text-sm text-ink-soft"
             >
-              View selected work
-            </Link>
-            <a
-              href={site.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline text-sm text-ink"
-            >
-              Get in touch
-            </a>
-          </div>
+              {p}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Button href="/#work">See my work</Button>
+          {hasResume && (
+            <Button href="/resume.pdf" variant="outline" external>
+              Download resume
+            </Button>
+          )}
         </div>
+
+        <p className="mt-6 text-sm text-muted">
+          Also into brand, motion and AI video.
+        </p>
       </div>
     </section>
   );
