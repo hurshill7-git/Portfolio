@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { BANK_NAME, SHOW_BANK_NAME } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -7,9 +7,10 @@ import { cn } from "@/lib/cn";
 
 // Only used for the type specimen. Not preloaded, so it costs nothing on
 // pages that don't render the specimen.
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Self-hosted (see app/layout.tsx) so it never needs a network fetch.
+const inter = localFont({
+  src: "../../app/fonts/Inter-Variable.woff2",
+  weight: "100 900",
   display: "swap",
   preload: false,
 });

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -9,22 +9,27 @@ import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({
+// Fonts are self-hosted from app/fonts (Latin subset, SIL Open Font
+// License) so builds and the dev server never depend on downloading from
+// Google Fonts, which intermittently timed out and broke every page.
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
   variable: "--font-geist",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
 // Italic serif for the one accent word in a heading.
-const instrumentSerif = Instrument_Serif({
+const instrumentSerif = localFont({
+  src: "./fonts/InstrumentSerif-Italic.woff2",
   variable: "--font-instrument-serif",
-  subsets: ["latin"],
   weight: "400",
   style: "italic",
   display: "swap",
