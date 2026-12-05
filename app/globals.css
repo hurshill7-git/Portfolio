@@ -264,6 +264,35 @@ body {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
+/* Metallic logo (components/layout/Logo.tsx): a soft reflection drifts
+   across the chrome, and a sharp glint sweeps through every few seconds.
+   With reduced motion both stop at their resting spots (glint off the
+   letter), so the logo stays still but metallic. */
+.logo-metal {
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+  transition: filter 0.3s ease;
+}
+a:hover .logo-metal,
+a:focus-visible .logo-metal {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6)) drop-shadow(0 0 10px rgb(255 91 46 / 0.55));
+}
+.logo-drift {
+  animation: logo-drift 7s ease-in-out infinite alternate;
+}
+.logo-glint {
+  animation: logo-glint 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@keyframes logo-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(14px, 10px); }
+  100% { transform: translate(24px, 2px); }
+}
+@keyframes logo-glint {
+  0% { transform: translateX(14px); }
+  38%, 100% { transform: translateX(94px); }
+}
+
 /* Reduced motion: no smooth scroll, no transitions, no animation. */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -31,10 +31,10 @@ export function Nav() {
       >
         <Link
           href="/"
-          className="flex w-fit items-center text-ink transition-colors hover:text-accent"
+          className="flex w-fit items-center text-ink"
           aria-label={`${site.name}, home`}
         >
-          <Logo className="h-11 w-11" />
+          <Logo metallic className="h-11 w-11" />
         </Link>
 
         {/* Desktop links */}
