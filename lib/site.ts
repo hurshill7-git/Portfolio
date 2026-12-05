@@ -28,21 +28,13 @@ export const nav = [
   { href: "#contact", label: "Contact", aria: "Contact: email and LinkedIn" },
 ] as const;
 
-/** Tools surfaced in the toolkit strip — drawn from the case studies, ordered
- *  design → 3D/web → motion/video → AI build & media. */
-export const toolkit = [
-  "Figma",
-  "Spline",
-  "Framer",
-  "React",
-  "Adobe Creative Suite",
-  "After Effects",
-  "Premiere Pro",
-  "Claude",
-  "Remotion",
-  "ElevenLabs",
-  "HeyGen",
-  "Veo 3",
-  "Freepik",
-  "Notion",
+/** Toolkit, grouped by what each tool is used for. (Notion was in the old
+ *  flat list; it isn't part of any group in the portfolio brief.) */
+export const toolkitGroups = [
+  {
+    label: "Design",
+    tools: ["Figma", "Spline", "Framer", "Adobe Creative Suite", "After Effects", "Premiere Pro"],
+  },
+  { label: "Build", tools: ["React", "Claude", "Remotion"] },
+  { label: "AI and video", tools: ["ElevenLabs", "HeyGen", "Veo 3", "Freepik"] },
 ] as const;

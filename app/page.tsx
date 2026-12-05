@@ -7,7 +7,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { getFeaturedWork } from "@/lib/work";
-import { site, toolkit } from "@/lib/site";
+import { site, toolkitGroups } from "@/lib/site";
 
 export default function HomePage() {
   const featured = getFeaturedWork();
@@ -116,17 +116,24 @@ export default function HomePage() {
       <section className="border-t border-line py-16 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-3">
-              <p className="label">What I build with</p>
+            <div className="md:col-span-4 lg:col-span-3">
+              <h2 className="font-display text-3xl text-ink">What I build with</h2>
             </div>
-            <div className="md:col-span-9">
-              <ul className="flex flex-wrap gap-3">
-                {toolkit.map((t) => (
-                  <li key={t}>
-                    <Tag className="px-4 py-2 text-xs">{t}</Tag>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex flex-col gap-8 md:col-span-8 lg:col-span-9">
+              {toolkitGroups.map((g) => (
+                <div key={g.label}>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">
+                    {g.label}
+                  </h3>
+                  <ul className="mt-3 flex flex-wrap gap-3">
+                    {g.tools.map((t) => (
+                      <li key={t}>
+                        <Tag className="px-4 py-2 text-xs">{t}</Tag>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </Container>
