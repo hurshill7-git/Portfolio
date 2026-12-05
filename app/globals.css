@@ -152,7 +152,35 @@ body {
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.01em;
-    padding-right: 0.04em; /* italic overhang */
+    /* Room for the italic overhang so the chrome fill isn't clipped. */
+    padding-right: 0.08em;
+    margin-right: -0.04em;
+
+    /* Liquid chrome, matching the logo: a floating soft highlight, a
+       broad reflection and a chrome base whose horizon band sways, each
+       moving at its own pace so the surface looks fluid. The darkest band
+       (#7f838b) still has about 5:1 contrast on the page background. */
+    background-image:
+      radial-gradient(ellipse 35% 55% at 50% 50%, rgb(255 255 255 / 0.5), transparent 70%),
+      linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.75) 50%, transparent 62%),
+      linear-gradient(176deg, #fafbfc 0%, #c9ccd2 24%, #7f838b 44%, #a3a7ae 54%, #eef0f3 72%, #c4c7cd 86%, #ffc2ad 100%);
+    background-size: 220% 220%, 320% 100%, 100% 190%;
+    background-position: 30% 40%, 110% 0, 50% 30%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: chrome-flow 9s ease-in-out infinite alternate;
+  }
+  /* On the orange contact card: dark gunmetal, same motion. */
+  .on-accent :is(h1, h2, h3, .font-display) em {
+    background-image:
+      radial-gradient(ellipse 35% 55% at 50% 50%, rgb(255 255 255 / 0.18), transparent 70%),
+      linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.22) 50%, transparent 62%),
+      linear-gradient(176deg, #34363c 0%, #0a0a0b 40%, #3b3d44 58%, #121316 80%, #2a2b30 100%);
   }
 
   /* Small mono label, lowercase, like a log line. */
@@ -234,8 +262,11 @@ body {
     filter: none;
   }
 }
+/* `backwards`, not `both`: once finished the element drops the animated
+   styles. A leftover filter: blur(0) would stop backdrop-filter (glass,
+   frosted buttons) inside it from blurring what's behind. */
 .rise {
-  animation: rise 900ms var(--ease-out-expo) both;
+  animation: rise 900ms var(--ease-out-expo) backwards;
   animation-delay: var(--d, 0ms);
 }
 /* Headline variant: visible from the first paint (so it can count as the
@@ -251,7 +282,7 @@ body {
   }
 }
 .rise-text {
-  animation: rise-text 1000ms var(--ease-out-expo) both;
+  animation: rise-text 1000ms var(--ease-out-expo) backwards;
   animation-delay: var(--d, 0ms);
 }
 
@@ -262,6 +293,71 @@ body {
 }
 .pulse-dot {
   animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+/* Liquid chrome logo (components/layout/LiquidLogo.tsx). The chrome
+   bands drift and sway under an animated displacement filter, and a soft
+   highlight floats over the surface. Reduced motion stops both. */
+.logo-metal {
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+  transition: filter 0.3s ease;
+}
+a:hover .logo-metal,
+a:focus-visible .logo-metal {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6)) drop-shadow(0 0 10px rgb(255 91 46 / 0.55));
+}
+.logo-flow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-flow 11s ease-in-out infinite alternate;
+}
+.logo-drift {
+  animation: logo-drift 7s ease-in-out infinite alternate;
+}
+@keyframes logo-flow {
+  0% { transform: translate(0, -6px) rotate(-6deg); }
+  50% { transform: translate(3px, 5px) rotate(3deg); }
+  100% { transform: translate(-2px, 12px) rotate(8deg); }
+}
+@keyframes logo-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(14px, 10px); }
+  100% { transform: translate(24px, 2px); }
+}
+
+/* Liquid chrome heading words (see the em rule in @layer components):
+   the three layers move on different paths so the reflections flow. */
+@keyframes chrome-flow {
+  0% { background-position: 30% 40%, 110% 0, 50% 30%; }
+  50% { background-position: 75% 70%, 40% 0, 50% 75%; }
+  100% { background-position: 20% 90%, -10% 0, 50% 55%; }
+}
+
+/* Chrome words fall back to solid text where gradients-in-text would hurt
+   legibility: Increase Contrast, Windows high contrast, and print. */
+@media (prefers-contrast: more) {
+  :is(h1, h2, h3, .font-display) em {
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  :is(h1, h2, h3, .font-display) em {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    animation: none;
+  }
+}
+@media print {
+  :is(h1, h2, h3, .font-display) em {
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 /* Reduced motion: no smooth scroll, no transitions, no animation. */
