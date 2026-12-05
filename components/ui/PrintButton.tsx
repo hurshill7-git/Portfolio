@@ -18,7 +18,6 @@ export function PrintButton({
     <button
       type="button"
       onClick={() => window.print()}
-      data-cursor="cta"
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors duration-200 hover:bg-accent",
         className,

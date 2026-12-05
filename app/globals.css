@@ -5,40 +5,39 @@
 
 /* ------------------------------------------------------------------ *
  * Design tokens
- * A warm editorial system: paper ground, ink text, one accent.
+ * A plain, structured neutral system: white ground, dark grey text,
+ * one blue accent — no warmth, no flourish.
  * ------------------------------------------------------------------ */
 :root {
-  /* Neutrals (warm) */
-  --paper: #f4f2ec;
-  --paper-raised: #faf9f5;
-  --ink: #16150f;
-  --ink-soft: #3a392f;
-  --muted: #6f6e62;
-  --line: #e0ddd2;
-  --line-strong: #c9c5b6;
+  /* Neutrals */
+  --paper: #ffffff;
+  --paper-raised: #f8f9fa;
+  --ink: #202124;
+  --ink-soft: #3c4043;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --line-strong: #bdc1c6;
 
-  /* Inverted (used by the dark hero band / footer) */
-  --ink-bg: #100f0a;
-  --ink-bg-raised: #1a1913;
-  --paper-on-ink: #f4f2ec;
-  --muted-on-ink: #908e80;
-  --line-on-ink: #2b2a22;
+  /* Inverted (used by the footer band) */
+  --ink-bg: #202124;
+  --ink-bg-raised: #292a2d;
+  --paper-on-ink: #e8eaed;
+  --muted-on-ink: #9aa0a6;
+  --line-on-ink: #3c4043;
 
   /* Accent */
-  --accent: #d9442a;
-  --accent-soft: #f0d8cf;
+  --accent: #1a73e8;
+  --accent-soft: #e8f0fe;
+
+  /* Easing for the handful of plain hover-state transitions left in the
+     system (border/color/shadow on :hover) — no ambient or scroll-driven
+     motion anywhere. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Typography */
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-soft: cubic-bezier(0.45, 0, 0.15, 1);
-  --dur-fast: 0.18s;
-  --dur-med: 0.5s;
-  --dur-slow: 0.9s;
+  --font-display: var(--font-sans);
+  --font-sans: var(--font-roboto);
+  --font-mono: var(--font-roboto-mono);
 
   /* Layout */
   --container: 76rem; /* 1216px */
@@ -47,23 +46,23 @@
 
 /* Dark theme — redefine the semantic tokens; components flip automatically. */
 .dark {
-  --paper: #100f0a;
-  --paper-raised: #1a1913;
-  --ink: #f3f1e9;
-  --ink-soft: #cfccbf;
-  --muted: #918f81;
-  --line: #2a2922;
-  --line-strong: #3a392f;
+  --paper: #202124;
+  --paper-raised: #292a2d;
+  --ink: #e8eaed;
+  --ink-soft: #c4c7c5;
+  --muted: #9aa0a6;
+  --line: #3c4043;
+  --line-strong: #5f6368;
 
-  /* The "ink band" (hero/footer) goes a touch darker so it still reads as distinct. */
-  --ink-bg: #0a0906;
-  --ink-bg-raised: #15140e;
-  --paper-on-ink: #f3f1e9;
-  --muted-on-ink: #918f81;
-  --line-on-ink: #2a2922;
+  /* The "ink band" (footer) goes a touch darker so it still reads as distinct. */
+  --ink-bg: #171717;
+  --ink-bg-raised: #202124;
+  --paper-on-ink: #e8eaed;
+  --muted-on-ink: #9aa0a6;
+  --line-on-ink: #3c4043;
 
-  --accent: #ef5d3f;
-  --accent-soft: #3a201a;
+  --accent: #8ab4f8;
+  --accent-soft: #1a3659;
 }
 
 @theme inline {
@@ -127,12 +126,12 @@ body {
   color: var(--paper-raised);
 }
 
-/* Display headings */
+/* Display headings — same family as body text, just bold and tight. */
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  letter-spacing: -0.015em;
-  line-height: 0.98;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
 }
 
 /* Eyebrow / mono label */
@@ -142,66 +141,6 @@ body {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-/* Testimonial marquee — continuous horizontal auto-scroll, pause on hover.
-   Seamless loop: the track holds two identical copies and translates -50%;
-   each card owns its trailing margin (no flex gap) so the seam is exact. */
-.marquee {
-  position: relative;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
-  );
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--marquee-duration, 48s) linear infinite;
-  will-change: transform;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .marquee-track {
-    animation: none;
-  }
-}
-
-/* Case-study <Carousel> progress line — the active segment fills left to
-   right over the auto-advance interval (components/work/Carousel.tsx). */
-@keyframes carousel-progress {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
 }
 
 /* Focus ring — keyboard accessible */
@@ -275,116 +214,13 @@ body {
   color-scheme: dark;
 }
 
-/* ------------------------------------------------------------------ *
- * Custom cursor (mounted only on fine-pointer, motion-allowed devices)
- * ------------------------------------------------------------------ */
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
-}
-
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 9999px;
-  pointer-events: none;
-  background: #fff;
-  /* White + difference blend keeps the dot visible over light and dark sections */
-  mix-blend-mode: difference;
-  will-change: transform;
-  transition: background-color 0.25s ease;
-}
-/* Hover over CTAs: the dot grows (via Motion scale) and turns accent */
-.cursor-dot.is-hover {
-  mix-blend-mode: normal;
-  background: var(--accent);
-}
-
-/* Solid "View" tag that follows the dot over data-cursor="view" elements
-   (e.g. gallery cards) — offset beside the dot, plain white with an accent glow. */
-.cursor-label {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 18px 0 0 18px;
-  padding: 0.4rem 0.9rem;
-  border-radius: 9999px;
-  background: #ffffff;
-  color: #16150f;
-  pointer-events: none;
-  will-change: transform, opacity;
-  box-shadow:
-    0 8px 24px -8px rgba(0, 0, 0, 0.5),
-    0 0 28px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.cursor-label-text {
-  font-family: var(--font-mono), monospace;
-  font-size: var(--text-2xs);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.cursor-label-arrow {
-  font-size: 0.85rem;
-  line-height: 1;
-  color: var(--accent);
-}
-
-/* ------------------------------------------------------------------ *
- * Theme-toggle view transition — a circular wipe (driven by JS in
- * ThemeToggle.tsx via document.startViewTransition + clip-path animate on
- * ::view-transition-new(root)) replaces the browser's default cross-fade.
- * ------------------------------------------------------------------ */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-/* ------------------------------------------------------------------ *
- * 3D card tilt + specular highlight
- * ------------------------------------------------------------------ */
-.tilt {
-  position: relative;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-.tilt-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    22rem circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.22),
-    transparent 45%
-  );
-}
-.tilt:hover .tilt-glow {
-  opacity: 1;
-}
-
-/* Link with animated underline */
+/* Link with a plain underline that appears on hover */
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
-  transition: background-size var(--dur-med) var(--ease-out-expo);
+  transition: background-size 0.2s ease-out;
 }
 .link-underline:hover {
   background-size: 100% 1px;

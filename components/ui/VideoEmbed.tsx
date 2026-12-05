@@ -42,7 +42,6 @@ export function VideoEmbed({
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play video: ${title}`}
-          data-cursor="cta"
           className="group absolute inset-0"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- third-party thumbnail, not an optimizable local asset */}

@@ -41,21 +41,20 @@ export function Button({
           target="_blank"
           rel="noopener noreferrer"
           className={classes}
-          data-cursor="cta"
         >
           {children}
         </a>
       );
     }
     return (
-      <Link href={href} className={classes} data-cursor="cta">
+      <Link href={href} className={classes}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button className={classes} data-cursor="cta" {...rest}>
+    <button className={classes} {...rest}>
       {children}
     </button>
   );

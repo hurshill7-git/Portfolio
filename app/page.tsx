@@ -7,7 +7,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { Testimonials } from "@/components/home/Testimonials";
-import { ScrollMilestone } from "@/components/home/ScrollMilestone";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { getFeaturedWork } from "@/lib/work";
@@ -113,7 +112,6 @@ export default function HomePage() {
             </div>
           </Reveal>
         </Container>
-        <ScrollMilestone />
       </section>
     </>
   );

@@ -1,35 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useState } from "react";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
 import { cn } from "@/lib/cn";
 
-const AUTO_ADVANCE_MS = 4500;
-
-/**
- * Auto-advancing image carousel for an <Artifact> backed by more than one
- * screenshot. Pauses auto-advance under prefers-reduced-motion; arrows and
- * the progress line still work either way. The timer is keyed off `index`
- * (not a plain interval) so manual navigation restarts the countdown, which
- * keeps the progress-line animation duration truthful.
- */
+/** Manual image carousel for an <Artifact> backed by more than one screenshot. */
 export function Carousel({
   images,
 }: {
   images: { src: string; alt: string }[];
 }) {
   const [index, setIndex] = useState(0);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (reduce || images.length <= 1) return;
-    const id = setTimeout(
-      () => setIndex((i) => (i + 1) % images.length),
-      AUTO_ADVANCE_MS,
-    );
-    return () => clearTimeout(id);
-  }, [reduce, images.length, index]);
 
   if (images.length === 0) return null;
 
@@ -69,26 +50,13 @@ export function Carousel({
                 aria-label={`Go to image ${i + 1}`}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
-                className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-paper/40"
+                className="h-[3px] flex-1 overflow-hidden rounded-full bg-paper/40"
               >
                 <span
                   className={cn(
-                    "absolute inset-y-0 left-0 rounded-full bg-paper",
-                    i < index && "w-full",
-                    i > index && "w-0",
+                    "block h-full rounded-full bg-paper",
+                    i === index ? "w-full" : "w-0",
                   )}
-                  style={
-                    i === index
-                      ? {
-                          width: reduce ? "100%" : "0%",
-                          animation: reduce
-                            ? undefined
-                            : `carousel-progress ${AUTO_ADVANCE_MS}ms linear forwards`,
-                        }
-                      : undefined
-                  }
-                  // Remount on every slide change so the fill animation restarts from 0.
-                  key={`${img.src}-${index}`}
                 />
               </button>
             ))}

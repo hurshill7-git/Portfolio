@@ -15,7 +15,7 @@ export function Footer() {
             <p className="label mb-5 text-muted-on-ink">Let&apos;s work together</p>
             <a
               href={`mailto:${site.email}`}
-              className="font-display text-4xl leading-[0.95] text-paper-on-ink transition-colors hover:text-accent"
+              className="font-display break-words text-2xl leading-[1.1] text-paper-on-ink transition-colors hover:text-accent sm:text-4xl sm:leading-[0.95]"
             >
               {site.email}
             </a>
