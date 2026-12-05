@@ -1,48 +1,29 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
-import { Tag } from "@/components/ui/Tag";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { StatValue } from "@/components/work/mdx";
 import type { Work } from "@/lib/work";
 
-function MetaItem({ label, value }: { label: string; value?: string }) {
-  if (!value) return null;
-  return (
-    <div>
-      <dt className="label mb-1">{label}</dt>
-      <dd className="text-sm text-ink">{value}</dd>
-    </div>
-  );
-}
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-/** "The story in 30 seconds": problem, role, the key call, outcome. */
-function StoryBlock({ rows }: { rows: { label: string; value: string }[] }) {
+/** Last word of a multi-word title in the italic serif; text unchanged. */
+function AccentTitle({ text }: { text: string }) {
+  const i = text.lastIndexOf(" ");
+  if (i === -1) return <>{text}</>;
   return (
-    <section
-      aria-labelledby="story-heading"
-      className="mt-12 rounded-xl border border-line bg-paper-raised p-6 md:p-10"
-    >
-      <h2 id="story-heading" className="font-display text-xl text-ink">
-        The story in 30 seconds
-      </h2>
-      <dl className="mt-6 grid gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
-        {rows.map((r) => (
-          <div key={r.label}>
-            <dt className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">
-              {r.label}
-            </dt>
-            <dd className="mt-2 max-w-[65ch] text-lg leading-[1.6] text-ink">
-              {r.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <>
+      {text.slice(0, i + 1)}
+      <em>{text.slice(i + 1)}</em>
+    </>
   );
 }
 
 /**
- * Top of a case study, in reading order: title and one-line summary, the
- * story in 30 seconds, key stats, project facts, then the hero image.
+ * Top of a case study, in reading order: title, summary and a facts card,
+ * the cover, then "At a glance" (impact line, the story in 30 seconds,
+ * headline numbers) so a skimmer gets the whole story before chapter one.
  */
 export function CaseHero({ work }: { work: Work }) {
   const [titleMain, titleSub] = work.title.split(": ");
@@ -55,62 +36,131 @@ export function CaseHero({ work }: { work: Work }) {
       { label: "The outcome", value: work.story.outcome },
     ]);
 
+  const facts = [
+    { label: "Role", value: work.role },
+    { label: "Team", value: work.team },
+    { label: "Timeline", value: work.timeline },
+    { label: "Platform", value: work.platform },
+  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+
   return (
     <header>
-      <Container className="pb-12 pt-16 md:pt-24">
-        <div className="flex flex-wrap gap-2">
-          {work.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
+      <Container className="pb-12 pt-10 md:pb-16 md:pt-14">
+        <Link
+          href="/#work"
+          className="rise inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink"
+        >
+          <span aria-hidden="true">←</span> all work
+        </Link>
 
-        <h1 className="mt-6 max-w-4xl font-display text-4xl text-ink">
-          {titleMain}
-          {titleSub && (
-            <span className="mt-3 block text-2xl text-muted">{titleSub}</span>
+        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <div className="rise flex flex-wrap items-center gap-2" style={d(60)}>
+              {titleSub && <span className="pill">{titleSub}</span>}
+              {work.tags.map((t) => (
+                <span key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <h1 className="rise-text mt-6 font-display text-5xl text-ink" style={d(100)}>
+              <AccentTitle text={titleMain} />
+            </h1>
+
+            <p className="rise-text mt-6 max-w-[56ch] text-lg leading-[1.65] text-ink-soft md:text-xl" style={d(160)}>
+              {work.summary}
+            </p>
+          </div>
+
+          {facts.length > 0 && (
+            <dl className="glass rise divide-y divide-line rounded-2xl lg:col-span-5" style={d(220)}>
+              {facts.map((f) => (
+                <div key={f.label} className="grid grid-cols-[5.5rem_1fr] gap-4 px-5 py-4">
+                  <dt className="label pt-0.5">{f.label}</dt>
+                  <dd className="text-sm leading-[1.55] text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
-        </h1>
-
-        <p className="mt-6 max-w-[65ch] text-lg leading-[1.6] text-ink-soft">
-          {work.summary}
-        </p>
-
-        {storyRows && <StoryBlock rows={storyRows} />}
-
-        {work.metrics && work.metrics.length > 0 && (
-          <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-3">
-            {work.metrics.map((m) => (
-              <div key={m.label}>
-                <dt className="font-display text-4xl text-ink">{m.value}</dt>
-                <dd className="mt-2 text-sm text-muted">{m.label}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <dl className="mt-12 grid grid-cols-2 gap-8 border-t border-line pt-8 md:grid-cols-4">
-          <MetaItem label="Role" value={work.role} />
-          <MetaItem label="Team" value={work.team} />
-          <MetaItem label="Timeline" value={work.timeline} />
-          <MetaItem label="Platform" value={work.platform} />
-        </dl>
+        </div>
       </Container>
 
       <Container>
-        {work.video ? (
-          <VideoEmbed videoId={work.video} title={`${work.title} video`} />
-        ) : (
-          <ExpandableFrame
-            src={work.cover || undefined}
-            alt={`${work.title}: cover image`}
-            aspect="wide"
-            priority
-            revealOn="container"
-            label={`${work.client ?? work.slug} hero cover`}
-            sizes="(min-width: 1200px) 1200px, 100vw"
-          />
-        )}
+        <div className="glass rise rounded-3xl p-2 md:p-3" style={d(280)}>
+          {work.video ? (
+            <VideoEmbed videoId={work.video} title={`${work.title} video`} />
+          ) : (
+            <ExpandableFrame
+              src={work.cover || undefined}
+              alt={`${work.title}: cover image`}
+              aspect="wide"
+              priority
+              revealOn="container"
+              label={`${work.client ?? work.slug} hero cover`}
+              sizes="(min-width: 1200px) 1200px, 100vw"
+            />
+          )}
+        </div>
       </Container>
+
+      {(work.impact || storyRows || work.metrics?.length) && (
+        <section className="container-x pt-16 md:pt-24" aria-labelledby="story-heading">
+          <Reveal className="flex items-center gap-4">
+            <h2 id="story-heading" className="pill">
+              At a glance
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-line" />
+            <span className="hidden font-mono text-xs text-muted sm:inline">
+              the story in 30 seconds
+            </span>
+          </Reveal>
+
+          {work.impact && (
+            <Reveal className="mt-8">
+              <p className="max-w-[30ch] font-display text-3xl text-ink">
+                {work.impact}
+              </p>
+            </Reveal>
+          )}
+
+          {storyRows && (
+            <RevealGroup as="div" className="mt-10">
+              <dl className="grid gap-3 md:grid-cols-2">
+                {storyRows.map((r, i) => (
+                  <RevealItem key={r.label} className="glass rounded-2xl p-5 md:p-6">
+                    <dt className="flex items-center gap-3 font-mono text-xs">
+                      <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="lowercase text-muted">{r.label}</span>
+                    </dt>
+                    <dd className="mt-3 text-base leading-[1.65] text-ink md:text-lg">
+                      {r.value}
+                    </dd>
+                  </RevealItem>
+                ))}
+              </dl>
+            </RevealGroup>
+          )}
+
+          {work.metrics && work.metrics.length > 0 && (
+            <RevealGroup as="div" className="mt-3">
+              <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                {work.metrics.map((m) => (
+                  <RevealItem
+                    key={m.label}
+                    className="flex flex-col justify-between gap-6 rounded-2xl border border-accent/25 bg-accent-soft p-5 md:p-6"
+                  >
+                    <dt className="order-2 text-sm leading-[1.5] text-ink-soft">{m.label}</dt>
+                    <dd className="order-1 font-display text-5xl text-ink">
+                      <StatValue value={m.value} />
+                    </dd>
+                  </RevealItem>
+                ))}
+              </dl>
+            </RevealGroup>
+          )}
+        </section>
+      )}
     </header>
   );
 }

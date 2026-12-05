@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/cn";
 
 type RGB = readonly [number, number, number];
 
@@ -18,6 +20,8 @@ const EDGE_B: RGB = [205, 44, 28];
  */
 export function Aurora() {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Case studies are long reads: keep the ribbon quieter behind the text.
+  const reading = /^\/work\/[^/]+/.test(usePathname());
 
   useEffect(() => {
     const canvas = ref.current;
@@ -200,7 +204,10 @@ export function Aurora() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="no-print pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-70"
+      className={cn(
+        "no-print pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-700",
+        reading ? "opacity-35" : "opacity-70",
+      )}
     />
   );
 }

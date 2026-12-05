@@ -107,7 +107,7 @@ const fromHome = [
 /** The designed user journey as a plain left-to-right flow. */
 export function JourneyFlow() {
   return (
-    <figure className="my-10 rounded-xl border border-line bg-paper-raised p-6 md:p-8">
+    <figure className="glass my-10 rounded-2xl p-6 md:p-8">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="First-run journey">
         {journey.map((step, i) => (
           <li key={step} className="flex items-center gap-2">
