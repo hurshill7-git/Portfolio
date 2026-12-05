@@ -19,7 +19,7 @@ export function PrintButton({
       type="button"
       onClick={() => window.print()}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors duration-200 hover:bg-accent",
+        "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-[filter,box-shadow] hover:shadow-[0_0_32px_-6px_var(--accent)] hover:brightness-110",
         className,
       )}
     >
