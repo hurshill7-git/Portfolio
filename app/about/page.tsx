@@ -3,8 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
-import { BeyondMosaic } from "@/components/about/BeyondMosaic";
-import { bio, beyondMosaic } from "@/lib/about";
+import { BeyondShowcase } from "@/components/about/BeyondShowcase";
+import { bio } from "@/lib/about";
 import { experience, skillGroups } from "@/lib/resume";
 import { site } from "@/lib/site";
 
@@ -123,8 +123,8 @@ export default function AboutPage() {
             </h2>
           </Reveal>
         </Container>
-        <div className="mt-12 md:mt-16">
-          <BeyondMosaic tiles={beyondMosaic} from="about" />
+        <div className="mt-6 md:mt-8">
+          <BeyondShowcase from="about" />
         </div>
       </section>
     </>
