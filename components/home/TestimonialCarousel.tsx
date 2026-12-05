@@ -16,21 +16,12 @@ import type { Testimonial } from "@/lib/testimonials";
 /**
  * Coverflow carousel for testimonials: the active card faces the viewer,
  * the others curve away on both sides (angled inward, smaller, further
- * back, the far ones blurred). Drag/swipe, arrow buttons, arrow keys, or
+ * back, the far ones blurred), on the site's frosted glass. Drag/swipe, arrow buttons, arrow keys, or
  * click a side card. Wraps around. Cards motion-blur while moving.
  *
  * `pos` is a float index; every card derives its transform from its
  * offset to `pos`, so dragging moves the whole arc continuously.
  */
-
-// Deep, grainy card colours (white text stays readable on each).
-const PALETTES = [
-  { bg: "linear-gradient(160deg, #d0532b 0%, #a3361b 55%, #772413 100%)", glow: "#c2441f" },
-  { bg: "linear-gradient(160deg, #4b1812 0%, #7a2b1a 55%, #a5441f 100%)", glow: "#8a3219" },
-  { bg: "linear-gradient(160deg, #5f6f44 0%, #485831 55%, #37432a 100%)", glow: "#56663c" },
-  { bg: "linear-gradient(160deg, #4776a7 0%, #2f5a88 55%, #213f60 100%)", glow: "#3a6a9c" },
-  { bg: "linear-gradient(160deg, #957520 0%, #745b16 55%, #554310 100%)", glow: "#8a6c1c" },
-];
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 /** Signed offset of card i from pos, wrapped into [-n/2, n/2). */
@@ -94,7 +85,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
           setTimeout(() => (dragged.current = false), 0);
         }}
         style={{ touchAction: "pan-y", filter: reduce ? undefined : stageFilter }}
-        className="relative -mx-[var(--gutter)] h-[calc(var(--card-w)*1.25+5rem)] cursor-grab select-none overflow-hidden outline-offset-[-4px] [--card-w:min(20rem,74vw)] [perspective:1400px] active:cursor-grabbing"
+        className="relative -mx-[var(--gutter)] h-[calc(var(--card-w)*1.25+5rem)] cursor-grab select-none overflow-x-clip outline-offset-[-4px] [--card-w:min(20rem,74vw)] [perspective:1400px] active:cursor-grabbing"
       >
         {items.map((item, i) => (
           <Card
@@ -103,7 +94,6 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
             index={i}
             n={n}
             pos={pos}
-            palette={PALETTES[i % PALETTES.length]}
             isActive={i === active}
             onSelect={() => {
               if (dragged.current) return;
@@ -138,7 +128,6 @@ function Card({
   index,
   n,
   pos,
-  palette,
   isActive,
   onSelect,
 }: {
@@ -146,7 +135,6 @@ function Card({
   index: number;
   n: number;
   pos: MotionValue<number>;
-  palette: (typeof PALETTES)[number];
   isActive: boolean;
   onSelect: () => void;
 }) {
@@ -178,19 +166,19 @@ function Card({
     <motion.figure
       aria-hidden={!isActive}
       onClick={onSelect}
-      style={{ x, rotateY, scale, z, opacity, filter, zIndex, background: palette.bg, boxShadow: `0 50px 80px -45px ${palette.glow}, 0 1px 0 rgb(255 255 255 / 0.18) inset` }}
-      className="grain absolute left-[calc(50%-var(--card-w)/2)] top-[2.5rem] flex h-[calc(var(--card-w)*1.25)] w-[var(--card-w)] flex-col overflow-hidden rounded-[1.25rem] p-6 text-white md:p-7"
+      style={{ x, rotateY, scale, z, opacity, filter, zIndex }}
+      className={`glass bg-[rgb(17_17_19/0.9)] backdrop-blur-xl absolute left-[calc(50%-var(--card-w)/2)] top-[2.5rem] flex h-[calc(var(--card-w)*1.25)] w-[var(--card-w)] flex-col rounded-[1.25rem] p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_30px_60px_-30px_rgb(0_0_0/0.85)] md:p-7 ${isActive ? "border-line-strong" : ""}`}
     >
-      <div className="relative flex items-start justify-between gap-4">
-        <p className="max-w-[12ch] text-sm leading-snug text-white/80">{item.topic ?? "Kind words"}</p>
+      <div className="flex items-start justify-between gap-4">
+        <p className="max-w-[14ch] text-sm leading-snug text-ink-soft">{item.topic ?? "Kind words"}</p>
         <QuoteMark />
       </div>
-      <blockquote className="relative my-auto py-4 text-lg leading-[1.4] tracking-[-0.01em] md:text-[1.3rem]">
+      <blockquote className="my-auto py-4 text-lg leading-[1.4] tracking-[-0.01em] text-ink md:text-[1.3rem]">
         &ldquo;{item.quote}&rdquo;
       </blockquote>
-      <figcaption className="relative">
-        <p className="font-medium">{item.name}</p>
-        {item.role && <p className="mt-0.5 text-xs text-white/75">{item.role}</p>}
+      <figcaption className="border-t border-line pt-4">
+        <p className="font-medium text-ink">{item.name}</p>
+        {item.role && <p className="mt-1 font-mono text-xs text-muted">{item.role}</p>}
       </figcaption>
     </motion.figure>
   );
@@ -198,7 +186,7 @@ function Card({
 
 function QuoteMark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-white/75" fill="currentColor">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-accent" fill="currentColor">
       <path d="M9.6 5C6.2 6.4 4 9.3 4 13v6h6v-6H7c0-2.4 1.3-4.3 3.4-5.3L9.6 5Zm10 0C16.2 6.4 14 9.3 14 13v6h6v-6h-3c0-2.4 1.3-4.3 3.4-5.3L19.6 5Z" />
     </svg>
   );

@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
       "Great work on the redesign. Your skills and commitment will be crucial as we move forward.",
     name: "Soumya A.",
     role: "Product Manager",
-    topic: "The redesign",
+    topic: "ZSegment redesign",
     featured: true,
   },
   {
@@ -53,7 +53,7 @@ export const testimonials: Testimonial[] = [
     quote: "Vibe content looks amazing, great work!",
     name: "Pallavi K.",
     role: "Sr. User Experience Designer",
-    topic: "Vibe content",
+    topic: "Vibe-coded content",
     featured: true,
   },
 
