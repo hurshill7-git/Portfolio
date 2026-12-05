@@ -27,8 +27,21 @@ export type WorkFrontmatter = {
   /** Featured studies appear on the home page; lower order = earlier. */
   featured?: boolean;
   order?: number;
-  /** Optional one-line impact statement for the hero. */
+  /** Optional one-line impact statement, shown under the hero image. */
   impact?: string;
+  /** "The story in 30 seconds" block at the top of the case study. */
+  story?: { problem: string; role: string; call: string; outcome: string };
+  /** Same block with custom labels (used instead of `story` when set). */
+  storyRows?: { label: string; value: string }[];
+  /** Small chips on the homepage card. */
+  cardChips?: string[];
+  /** Home card copy: the one-line problem and one real number. */
+  cardProblem?: string;
+  cardNumber?: string;
+  /** Home grouping: lead product stories vs builder side projects. */
+  group?: "product" | "builder";
+  /** First-person "why this mattered to me" paragraph (Harshil writes it). */
+  whyItMattered?: string;
   /** Set false to hide from listings while drafting. */
   published?: boolean;
 };
@@ -100,7 +113,8 @@ export function getAllTags(): string[] {
   return Array.from(set).sort();
 }
 
-/** Previous/next case study for end-of-page navigation. */
+/** Previous/next case study for end-of-page navigation. `next` wraps to
+ * the first study, so every page ends with a "Next project". */
 export function getAdjacentWork(slug: string): {
   prev: WorkMeta | null;
   next: WorkMeta | null;
@@ -110,6 +124,6 @@ export function getAdjacentWork(slug: string): {
   if (i === -1) return { prev: null, next: null };
   return {
     prev: i > 0 ? all[i - 1] : null,
-    next: i < all.length - 1 ? all[i + 1] : null,
+    next: all.length > 1 ? all[(i + 1) % all.length] : null,
   };
 }

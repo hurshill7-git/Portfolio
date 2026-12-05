@@ -16,9 +16,9 @@ export default function WorkPage() {
   return (
     <Container className="py-20 md:py-28">
       <header className="mb-12 max-w-3xl">
-        <p className="label mb-4">Work</p>
-        <h1 className="font-display text-4xl text-ink">
-          Case studies in product, brand & experience.
+        <p className="pill rise mb-6">Work</p>
+        <h1 className="rise-text font-display text-5xl text-ink" style={{ "--d": "80ms" } as React.CSSProperties}>
+          Case studies in product, brand & <em>experience.</em>
         </h1>
         <p className="mt-6 text-lg text-ink-soft">
           A mix of deep product work and the visual craft around it. Each study

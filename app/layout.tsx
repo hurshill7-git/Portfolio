@@ -1,31 +1,38 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/interactions/CustomCursor";
 import { ConsoleGreeting } from "@/components/interactions/ConsoleGreeting";
-import { MouseEffects } from "@/components/interactions/MouseEffects";
+import { Aurora } from "@/components/ui/Aurora";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Fonts are self-hosted from app/fonts (Latin subset, SIL Open Font
+// License) so builds and the dev server never depend on downloading from
+// Google Fonts, which intermittently timed out and broke every page.
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  variable: "--font-geist",
+  weight: "100 900",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+// Italic serif for the one accent word in a heading.
+const instrumentSerif = localFont({
+  src: "./fonts/InstrumentSerif-Italic.woff2",
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: "italic",
   display: "swap",
-  axes: ["opsz", "SOFT", "WONK"],
 });
 
 export const metadata: Metadata = {
@@ -58,8 +65,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs before paint to set the theme class and avoid a flash of the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&m)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+export const viewport = { themeColor: "#0a0a0b", colorScheme: "dark" };
 
 export default function RootLayout({
   children,
@@ -67,27 +73,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="flex min-h-full flex-col">
+        <Aurora />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-on-accent"
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <CustomCursor />
+        <MotionProvider>
+          <Nav />
+          <main id="main" className="relative flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
         <ConsoleGreeting />
-        <MouseEffects />
         <Analytics />
       </body>
     </html>

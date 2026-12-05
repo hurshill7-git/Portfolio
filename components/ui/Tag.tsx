@@ -15,11 +15,12 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-3 py-1 font-mono text-2xs uppercase tracking-wider",
-        onInk
-          ? "border-line-on-ink text-muted-on-ink"
-          : "border-line-strong text-muted",
-        active && "border-ink bg-ink text-paper",
+        "inline-flex items-center rounded-full border px-3 py-1 text-xs transition-colors",
+        active
+          ? "border-accent bg-accent text-on-accent"
+          : onInk
+            ? "border-line-on-ink text-muted-on-ink"
+            : "border-line bg-white/[0.035] text-ink-soft",
         className,
       )}
     >

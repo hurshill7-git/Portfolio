@@ -1,34 +1,137 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/hero/Hero";
 import { Container } from "@/components/ui/Container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { ScrollTextReveal } from "@/components/interactions/ScrollTextReveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ExpandableFrame } from "@/components/ui/ExpandableFrame";
-import { ProjectCard } from "@/components/work/ProjectCard";
+import { StoryCard } from "@/components/work/StoryCard";
+import { Stats } from "@/components/home/Stats";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Testimonials } from "@/components/home/Testimonials";
-import { ScrollMilestone } from "@/components/home/ScrollMilestone";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { getFeaturedWork } from "@/lib/work";
-import { site, toolkit } from "@/lib/site";
+import { site, toolkitGroups } from "@/lib/site";
+
+const homeDescription =
+  "Product designer at 314e. I design the screens clinicians and operators live in, then build the tools and videos that help people use them.";
+
+export const metadata: Metadata = {
+  description: homeDescription,
+  // openGraph replaces the layout's object (shallow merge), so restate it.
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} · ${site.role}`,
+    description: homeDescription,
+    images: [{ url: "/work/zsegment/cover.png", alt: "ZSegment case study cover" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} · ${site.role}`,
+    description: homeDescription,
+    images: ["/work/zsegment/cover.png"],
+  },
+};
 
 export default function HomePage() {
   const featured = getFeaturedWork();
+  const products = featured.filter((w) => w.group === "product");
+  const builder = featured.filter((w) => w.group === "builder");
 
   return (
     <>
       <Hero />
 
-      {/* About teaser */}
-      <section className="py-20 md:py-28">
+      {/* By the numbers */}
+      <section aria-labelledby="numbers-heading" className="py-20 md:py-28">
         <Container>
-          <div className="grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-3">
-              <Reveal>
-                <p className="label">About</p>
+          <SectionHeading
+            id="numbers-heading"
+            eyebrow="By the numbers"
+            title={
+              <>
+                Numbers from the <em>work</em>
+              </>
+            }
+            aside="Each one comes from a case study. Click a card for the story behind it."
+          />
+          <div className="mt-12 md:mt-16">
+            <Stats />
+          </div>
+        </Container>
+      </section>
+
+      {/* Selected work */}
+      <section id="work" aria-labelledby="work-heading" className="py-20 md:py-28">
+        <Container>
+          <SectionHeading
+            id="work-heading"
+            eyebrow="Selected work"
+            title={
+              <>
+                Stories from the <em>screens</em>
+              </>
+            }
+            aside={
+              <>
+                Healthcare software, a consumer app, and the tools I built
+                around them.{" "}
+                <Link
+                  href="/work"
+                  className="whitespace-nowrap text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  View all work →
+                </Link>
+              </>
+            }
+          />
+
+          <ul className="mt-12 flex flex-col gap-6 md:mt-16 md:gap-8">
+            {products.map((w, i) => (
+              <Reveal as="li" key={w.slug}>
+                <StoryCard work={w} size="lg" priority={i === 0} />
               </Reveal>
-              <Reveal delay={0.1} className="mt-8">
+            ))}
+          </ul>
+
+          {builder.length > 0 && (
+            <div className="mt-24 md:mt-32">
+              <Reveal className="flex items-center gap-4">
+                <h3 className="font-display text-2xl text-ink">
+                  Builder side projects at 314e
+                </h3>
+                <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              </Reveal>
+              <RevealGroup as="ul" className="mt-10 grid gap-4 md:grid-cols-3">
+                {builder.map((w) => (
+                  <RevealItem as="li" key={w.slug}>
+                    <StoryCard work={w} size="sm" />
+                  </RevealItem>
+                ))}
+              </RevealGroup>
+            </div>
+          )}
+        </Container>
+      </section>
+
+      {/* About */}
+      <section id="about" aria-labelledby="about-heading" className="py-20 md:py-28">
+        <Container>
+          <SectionHeading
+            id="about-heading"
+            eyebrow="About"
+            title={
+              <>
+                Designer, and <em>accidental</em> builder
+              </>
+            }
+          />
+          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12">
+            <Reveal className="md:col-span-4 lg:col-span-3">
+              {/* TODO(Harshil): add a real photo of you and one personal detail if you want. Until then this keeps the portrait already on the live site. */}
+              <div className="glass max-w-xs rounded-2xl p-2.5">
                 <ExpandableFrame
                   src="/profile-styled.png"
                   alt={`Portrait of ${site.name}`}
@@ -36,85 +139,72 @@ export default function HomePage() {
                   revealOn="container"
                   sizes="(min-width: 768px) 25vw, 60vw"
                 />
-              </Reveal>
-            </div>
-            <div className="md:col-span-9">
-              <ScrollTextReveal
-                className="font-display text-2xl leading-snug text-ink md:text-3xl"
-                text={`I'm ${site.shortName}, an experience designer at 314e Corp. Most days I'm making dense health-tech software make sense to the people who live in it. The rest of the time I'm deep in brand, motion, or a 3D rabbit hole. Happiest when a hard problem gets simple enough that it just clicks.`}
-              />
-              <Reveal delay={0.15}>
-                <div className="mt-8">
-                  <Button href="/about" variant="outline">
-                    More about me
-                  </Button>
-                </div>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
+            <Reveal
+              delay={0.1}
+              className="space-y-6 md:col-span-8 lg:col-span-7 lg:col-start-5"
+            >
+              <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+                I&apos;m {site.shortName}, a product designer at 314e, a
+                health-tech company. Most days I make dense software make sense
+                to the people who live in it: operators routing patient data,
+                nurses and doctors learning their tools.
+              </p>
+              <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+                I got into building by accident. I kept watching teammates do
+                slow work by hand, so I started making small tools with AI. Now
+                I design the product, and I also build the things that help
+                people use it: help videos, internal tools and a video pipeline.
+              </p>
+              <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+                Outside work I&apos;m deep in brand, motion and 3D. I&apos;m
+                happiest when a hard problem gets simple enough that it just
+                clicks.
+              </p>
+              <div className="pt-2">
+                <Button href="/about" variant="outline">
+                  More about me
+                </Button>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>
-
-      {/* Selected work */}
-      <Container as="section" className="border-t border-line py-20 md:py-28">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Work I'd show you over coffee"
-          aside={
-            <Link href="/work" className="link-underline">
-              View all work ↗
-            </Link>
-          }
-        />
-        <RevealGroup className="mt-12 grid gap-x-8 gap-y-16 md:mt-16 md:grid-cols-2">
-          {featured.map((w, i) => (
-            <RevealItem key={w.slug}>
-              <ProjectCard work={w} priority={i === 0} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Container>
 
       {/* What people say */}
       <Testimonials />
 
       {/* Toolkit */}
-      <section className="border-t border-line py-20 md:py-28">
+      <section aria-labelledby="toolkit-heading" className="py-20 md:py-28">
         <Container>
-          <div className="grid gap-10 md:grid-cols-12">
-            <Reveal className="md:col-span-3">
-              <p className="label">What I build with</p>
-            </Reveal>
-            <Reveal className="md:col-span-9">
-              <ul className="flex flex-wrap gap-3">
-                {toolkit.map((t) => (
-                  <li key={t}>
-                    <Tag className="px-4 py-2 text-xs">{t}</Tag>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
+          <SectionHeading
+            id="toolkit-heading"
+            eyebrow="Toolkit"
+            title={
+              <>
+                What I <em>build</em> with
+              </>
+            }
+          />
+          <RevealGroup className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3">
+            {toolkitGroups.map((g) => (
+              <RevealItem key={g.label} className="glass rounded-2xl p-6">
+                <h3 className="label">{g.label}</h3>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {g.tools.map((t) => (
+                    <li key={t}>
+                      <Tag className="px-3.5 py-1.5 text-sm">{t}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </Container>
       </section>
 
-      {/* Contact band */}
-      <section className="border-t border-line py-24 md:py-32">
-        <Container className="text-center">
-          <Reveal>
-            <p className="label mb-6">Available for new work</p>
-            <h2 className="font-display text-4xl text-ink">
-              Got something complex?
-              <br />
-              Let&apos;s make it simple.
-            </h2>
-            <div className="mt-10 flex justify-center">
-              <Button href={`mailto:${site.email}`}>{site.email}</Button>
-            </div>
-          </Reveal>
-        </Container>
-        <ScrollMilestone />
-      </section>
+      {/* Contact lives in the footer (id="contact"), directly below. */}
     </>
   );
 }

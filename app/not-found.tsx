@@ -15,14 +15,15 @@ export default function NotFound() {
             alt={`Portrait of ${site.name}`}
             width={220}
             height={260}
+            loading="eager"
             className="h-56 w-48 rounded-2xl object-cover md:h-64 md:w-56"
           />
         </Tilt>
       </Reveal>
       <Reveal delay={0.08}>
-        <p className="label mb-4">404</p>
+        <p className="pill mb-5">404</p>
         <h1 className="font-display text-4xl text-ink md:text-5xl">
-          Wrong crop.
+          Wrong <em>crop.</em>
         </h1>
         <p className="mt-4 max-w-md text-lg text-ink-soft">
           This frame didn&apos;t make the final edit. The link may be broken,

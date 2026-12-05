@@ -1,20 +1,29 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import { EASE_REVEAL, STAGGER } from "@/lib/motion";
+import { motion, type Variants } from "motion/react";
 
 /**
- * Scroll-reveal wrapper. Per the motion spec: opacity 0 + translateY(30px) ->
- * opacity 1 + translateY(0), 700ms, cubic-bezier(0.22, 1, 0.36, 1), no bounce.
- * Only transform + opacity animate (no layout repaints). Honors
- * prefers-reduced-motion (renders static, instant, no transform).
+ * Scroll reveals: content fades and rises into place once, as it enters the
+ * viewport. With "reduce motion" on, MotionProvider drops the movement and
+ * keeps only the fade.
  */
+const ease = [0.16, 1, 0.3, 1] as const;
+const viewport = { once: true, margin: "0px 0px -10% 0px" } as const;
+
+const tags = {
+  div: motion.div,
+  section: motion.section,
+  li: motion.li,
+  span: motion.span,
+  ul: motion.ul,
+} as const;
+
 export function Reveal({
   children,
-  delay = 0,
-  y = 30,
   as = "div",
   className,
+  delay = 0,
+  y = 24,
   once = true,
 }: {
   children: React.ReactNode;
@@ -24,88 +33,71 @@ export function Reveal({
   className?: string;
   once?: boolean;
 }) {
-  const reduce = useReducedMotion();
-  const MotionTag = motion[as];
-
-  const variants: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : y },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: reduce ? 0 : 0.7, delay, ease: EASE_REVEAL },
-    },
-  };
-
+  const M = tags[as];
   return (
-    <MotionTag
+    <M
       className={className}
-      variants={variants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once, margin: "-12% 0px -12% 0px" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ ...viewport, once }}
+      transition={{ duration: 0.8, ease, delay }}
     >
       {children}
-    </MotionTag>
+    </M>
   );
 }
 
-/**
- * Staggered container — direct <RevealItem> children appear in a wave
- * (80-120ms apart). Use for card grids / sibling lists.
- */
+const group: Variants = {
+  hidden: {},
+  show: (stagger: number) => ({ transition: { staggerChildren: stagger } }),
+};
+
+const item: Variants = {
+  hidden: (y: number) => ({ opacity: 0, y }),
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+};
+
 export function RevealGroup({
   children,
   className,
-  stagger = STAGGER,
   as = "div",
+  stagger = 0.08,
 }: {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
   as?: "div" | "ul";
 }) {
-  const MotionTag = motion[as];
+  const M = tags[as];
   return (
-    <MotionTag
+    <M
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-10% 0px" }}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: stagger } },
-      }}
+      viewport={viewport}
+      custom={stagger}
+      variants={group}
     >
       {children}
-    </MotionTag>
+    </M>
   );
 }
 
-/** Child of <RevealGroup>; inherits the parent's stagger timing. */
 export function RevealItem({
   children,
   className,
-  y = 30,
   as = "div",
+  y = 24,
 }: {
   children: React.ReactNode;
   className?: string;
   y?: number;
   as?: "div" | "li";
 }) {
-  const reduce = useReducedMotion();
-  const MotionTag = motion[as];
-  const variants: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : y },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: reduce ? 0 : 0.7, ease: EASE_REVEAL },
-    },
-  };
+  const M = tags[as];
   return (
-    <MotionTag className={className} variants={variants}>
+    <M className={className} variants={item} custom={y}>
       {children}
-    </MotionTag>
+    </M>
   );
 }

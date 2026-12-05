@@ -1,6 +1,11 @@
 /**
- * Career data — the single source for the /resume page, and reused for the
- * experience + skills sections on /about. Update here, both pages follow.
+ * Career data: the single source for the /resume page (screen and the
+ * ATS-friendly print/PDF version) and the experience + skills on /about.
+ * Dates use one format everywhere ("Mon YYYY - Mon YYYY" or "YYYY - Present")
+ * because applicant tracking systems parse them most reliably.
+ *
+ * After editing, regenerate /public/resume.pdf: open /resume in Chrome,
+ * Print > Save as PDF, paper A4, margins Default, "Background graphics" off.
  */
 
 export const resumeSummary =
@@ -21,7 +26,7 @@ export const experience: Experience[] = [
   {
     role: "UX Designer",
     org: "314e Corp",
-    period: "2023 to Present",
+    period: "2023 - Present",
     location: "Bangalore, India",
     summary:
       "Product UX, design systems, and brand for enterprise healthcare software, plus internal AI tools, automated video pipelines, and event experiences.",
@@ -37,9 +42,9 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: "Visual Designer",
+    role: "Visual Designer Intern",
     org: "Youngun.in",
-    period: "Internship · Jun – Dec 2021",
+    period: "Jun 2021 - Dec 2021",
     summary:
       "Meme-marketing and brand content for major consumer brands.",
     bullets: [
@@ -60,7 +65,7 @@ export const education: Education[] = [
   {
     qualification: "Bachelor of Design (B.Des)",
     org: "National Institute of Fashion Technology (NIFT)",
-    period: "2019 to 2023",
+    period: "2019 - 2023",
   },
 ];
 
@@ -110,6 +115,9 @@ export const skillGroups: { group: string; items: string[] }[] = [
     ],
   },
 ];
+
+/** Shown on the resume as text, so an ATS reads the full URL. */
+export const linkedinDisplay = "linkedin.com/in/harshill7";
 
 export const languages: { name: string; level: string }[] = [
   { name: "English", level: "Proficient" },

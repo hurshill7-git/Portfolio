@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { MediaFrame } from "@/components/ui/MediaFrame";
@@ -100,11 +100,20 @@ function Lightbox({
   onClose: () => void;
 }) {
   const reduce = useReducedMotion();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    // Move focus into the dialog, keep it there, and hand it back on close.
+    const trigger = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        // Close is the only control in the dialog.
+        e.preventDefault();
+        closeRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     const prevOverflow = document.body.style.overflow;
@@ -112,6 +121,7 @@ function Lightbox({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
+      trigger?.focus();
     };
   }, [open, onClose]);
 
@@ -145,6 +155,7 @@ function Lightbox({
             className="h-auto max-h-full w-auto max-w-full rounded-lg object-contain shadow-2xl"
           />
           <button
+            ref={closeRef}
             type="button"
             aria-label="Close"
             onClick={(e) => {

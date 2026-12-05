@@ -10,7 +10,17 @@ tags: ["Product Design", "Design Systems", "Healthcare"]
 cover: "/work/zsegment/cover.png"
 impact: "Took a fragmented, expert-only tool and made it a coherent system operators could trust."
 featured: true
-order: 4
+order: 1
+group: "product"
+cardProblem: "A powerful healthcare data tool with a dashboard nobody could find their way around."
+cardNumber: "3x faster to find message segments"
+story:
+  problem: "Operators spend most of their day in one screen. Filters lived in two places, empty screens said nothing, and new hires spent their first week lost."
+  role: "Sole product designer for three years (June 2023 to June 2026). Research, information architecture, interaction, visual design and handoff."
+  call: "Put every filter in one place and rebuild the messages screen around one search and a save-view button."
+  outcome: "Live in 8 healthcare systems. Operators find segments about 3x faster, and 85% adopted save-view within two weeks."
+# TODO(Harshil): 2 to 3 sentences, in your own words, on the moment you knew this problem was real. Put them in whyItMattered below and the section appears.
+whyItMattered: ""
 metrics:
   - value: "8"
     label: "Healthcare systems in production"
@@ -23,13 +33,15 @@ published: true
 
 <Section eyebrow="01 · Context & problem" title="A brilliant engine with a baffling dashboard">
 
+{/* TODO(Harshil): before and after screenshot of the messages module. When you have the "before", add it here: <BeforeAfter before="/work/zsegment/messages-before.png" after="/work/zsegment/messages-module-1.png" beforeAlt="..." afterAlt="..." /> */}
+
 ZSegment is heavy-duty software, and the engine under it was genuinely good. The experience on top of it was not. Filters lived in two different places, so people never knew which to use. Empty screens told you nothing. Icons came from three different families that had clearly never met. Whole areas, like billing, had no real design at all.
 
 <InPlainTerms>
 Think of ZSegment as the plumbing that lets a hospital's many computer systems talk to each other and move patient data around safely. The people using it ("operators") spend all day routing and checking that data. My job was the dashboard they stare at, not the pipes themselves.
 </InPlainTerms>
 
-<Figure src="/work/zsegment/workflow-diagram.png" alt="ZSegment workflow diagram: data routed from HIE, Web Services, Pharmacy, and Payors, through ZSegment, out to Labs, Billing, EHR, and Hospitals" aspect="video" />
+<Figure src="/work/zsegment/workflow-diagram.png" alt="ZSegment workflow diagram: data routed from HIE, Web Services, Pharmacy, and Payors, through ZSegment, out to Labs, Billing, EHR, and Hospitals" aspect="video" caption="Where ZSegment sits: patient data comes in from HIEs, web services, pharmacies and payors, and goes out to labs, billing, EHRs and hospitals. Operators watch all of it from one screen." />
 
 The result was predictable: extra clicks, support tickets full of "where do I click?", and a first week on the job that every new operator spent quietly lost.
 
