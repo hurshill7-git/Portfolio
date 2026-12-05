@@ -59,12 +59,19 @@ export default function HomePage() {
       </section>
 
       {/* About */}
-      <section id="about" className="border-t border-line py-16 md:py-28">
+      <section
+        id="about"
+        aria-labelledby="about-heading"
+        className="border-t border-line py-16 md:py-28"
+      >
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-3">
-              <p className="label">About</p>
-              <div className="mt-8">
+            <div className="md:col-span-4 lg:col-span-3">
+              <h2 id="about-heading" className="font-display text-3xl text-ink">
+                About
+              </h2>
+              {/* TODO(Harshil): add a real photo of you and one personal detail if you want. Until then this keeps the portrait already on the live site. */}
+              <div className="mt-8 max-w-xs">
                 <ExpandableFrame
                   src="/profile-styled.png"
                   alt={`Portrait of ${site.name}`}
@@ -74,11 +81,25 @@ export default function HomePage() {
                 />
               </div>
             </div>
-            <div className="md:col-span-9">
-              <p className="font-display text-2xl leading-snug text-ink md:text-3xl">
-                {`I'm ${site.shortName}, an experience designer at 314e Corp. Most days I'm making dense health-tech software make sense to the people who live in it. The rest of the time I'm deep in brand, motion, or a 3D rabbit hole. Happiest when a hard problem gets simple enough that it just clicks.`}
+            <div className="space-y-6 md:col-span-8 lg:col-span-7 lg:col-start-5">
+              <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+                I&apos;m {site.shortName}, a product designer at 314e, a
+                health-tech company. Most days I make dense software make sense
+                to the people who live in it: operators routing patient data,
+                nurses and doctors learning their tools.
               </p>
-              <div className="mt-8">
+              <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+                I got into building by accident. I kept watching teammates do
+                slow work by hand, so I started making small tools with AI. Now
+                I design the product, and I also build the things that help
+                people use it: help videos, internal tools and a video pipeline.
+              </p>
+              <p className="max-w-[65ch] text-lg leading-[1.6] text-ink-soft md:text-xl">
+                Outside work I&apos;m deep in brand, motion and 3D. I&apos;m
+                happiest when a hard problem gets simple enough that it just
+                clicks.
+              </p>
+              <div className="pt-2">
                 <Button href="/about" variant="outline">
                   More about me
                 </Button>
