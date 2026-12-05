@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { Clarity } from "@/components/analytics/Clarity";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { ConsoleGreeting } from "@/components/interactions/ConsoleGreeting";
@@ -92,6 +93,7 @@ export default function RootLayout({
         </MotionProvider>
         <ConsoleGreeting />
         <Analytics />
+        <Clarity />
       </body>
     </html>
   );
