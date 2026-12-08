@@ -1,4 +1,4 @@
-# Harshil Malakar — Experience Designer Portfolio
+# Harshil Malakar — Product Designer Portfolio
 
 A hand-built portfolio (Next.js 16 · React 19 · Tailwind v4 · Motion · React Three Fiber)
 designed to lead with deep product case studies. Built to be fast, accessible, and easy
