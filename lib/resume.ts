@@ -32,7 +32,7 @@ export const experience: Experience[] = [
       "Product UX, design systems, and brand for enterprise healthcare software, plus internal AI tools, automated video pipelines, and event experiences.",
     bullets: [
       "Designed user flows, wireframes, and high-fidelity interfaces for high-stakes healthcare tools, balancing usability, accessibility, and real business constraints.",
-      "Led end-to-end redesigns of dense data tools, turning expert-only screens into systems a new operator could navigate on day one. ZSegment now runs in production across 8 health systems.",
+      "Led end-to-end redesigns of dense data tools, turning expert-only screens into one consistent, learnable system, including three years as the product designer of ZSegment, a healthcare integration engine.",
       "Built and manage 314e's product design system on top of Ant Design, applying color theory and core visual design principles (hierarchy, contrast, rhythm, accessibility) to define component behavior, interaction states, and a consistent visual language across products.",
       "Created the full Jeeves brand guidelines from scratch, including logo, color palette, typography, and a 40+ icon set, then translated them into a consistent UI pattern library and design system used across every Jeeves touchpoint.",
       "Led product-explainer and onboarding experiences, including 15+ in-product tutorials, to improve feature discoverability and cut support confusion.",

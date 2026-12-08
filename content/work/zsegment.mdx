@@ -1,49 +1,53 @@
 ---
-title: "The Screen That Made New Hires Cry: ZSegment"
+title: "A Brilliant Engine, a Baffling Dashboard: ZSegment"
 client: "ZSegment"
-summary: "A three-year arc fixing a powerful but bewildering healthcare tool. I turned a screen that made new hires want to cry into one they could actually navigate on day one."
-role: "Sole Product Designer (research, IA, interaction, visual, dev handoff)"
-team: "PM Soumya Agrawal; engineers Harish, Aravindhan, Kesav"
-timeline: "June 2023 to June 2026"
+summary: "Three years designing the interface of a healthcare integration engine, from its first screens in 2023 to a redesign that shipped piece by piece. I turned a powerful but hard-to-read tool into one consistent system."
+role: "Product designer (research, IA, interaction, visual design, design system, marketing site)"
+team: "Kesav Kolla (CTO, design reviews), Akhilesh Pandey (engineering lead), Soumya Agrawal (PM), Aayush (design lead); built by Tanmay, Prakhar, Purushottam and Goutam"
+timeline: "March 2023 to 2026"
 platform: "Web app (Figma, Ant Design)"
 tags: ["Product Design", "Design Systems", "Healthcare"]
 cover: "/work/zsegment/cover.png"
-impact: "Took a fragmented, expert-only tool and made it a coherent system operators could trust."
+impact: "Gave a fragmented, expert-only tool one consistent system, and a redesign the engineers are still building toward."
 featured: true
 order: 1
 group: "product"
-cardProblem: "A powerful healthcare data tool with a dashboard nobody could find their way around."
-cardNumber: "3x faster to find message segments"
+cardProblem: "A powerful healthcare data engine with an interface only its builders could find their way around."
+cardNumber: "3 years as its product designer"
 story:
-  problem: "Operators spend most of their day in one screen. Filters lived in two places, empty screens said nothing, and new hires spent their first week lost."
-  role: "Sole product designer for three years (June 2023 to June 2026). Research, information architecture, interaction, visual design and handoff."
-  call: "Put every filter in one place and rebuild the messages screen around one search and a save-view button."
-  outcome: "Live in 8 healthcare systems. Operators find segments about 3x faster, and 85% adopted save-view within two weeks."
+  problem: "ZSegment's engine was strong, but the screens on top of it weren't. Filters lived in two places, empty screens said nothing, and icons came from different families."
+  role: "Product designer from the first screens in March 2023: research, information architecture, interaction, visual design, the design system, and later the marketing site."
+  call: "Fix the basics first (filters, empty states, icons), then rethink the structure: the menus, the Interfaces flow and the messages screen."
+  outcome: "The fixes and the new look shipped. The full redesign was paused in 2024 and has shipped in pieces since, and the engineers were still building toward it in late 2026."
 # TODO(Harshil): 2 to 3 sentences, in your own words, on the moment you knew this problem was real. Put them in whyItMattered below and the section appears.
 whyItMattered: ""
 metrics:
-  - value: "8"
-    label: "Healthcare systems in production"
-  - value: "85%"
-    label: "Adopted the new save-view feature"
-  - value: "3x"
-    label: "Faster to find message segments"
+  - value: "3 years"
+    label: "Designing the product, March 2023 to 2026"
+  - value: "5"
+    label: "Empty states, one for every \"nothing here yet\" moment"
+  - value: "16px"
+    label: "One grid for every custom icon"
 published: true
 ---
 
 <Section eyebrow="01 · Context & problem" title="A brilliant engine with a baffling dashboard">
 
-{/* TODO(Harshil): before and after screenshot of the messages module. When you have the "before", add it here: <BeforeAfter before="/work/zsegment/messages-before.png" after="/work/zsegment/messages-module-1.png" beforeAlt="..." afterAlt="..." /> */}
+<BeforeAfter before="/work/zsegment/interfaces-before.png" after="/work/zsegment/interfaces-after.png" beforeAlt="The old ZSegment Interface List: a teal sidebar of mismatched icons, a title bar, a yellow '0 Interfaces left' banner, and a table with only a name, a description and two unlabelled action icons per row" afterAlt="The redesigned Interface List: a slim navy sidebar with one consistent outlined icon set, the plan banner across the top, bulk Start, Stop and Create buttons, Sources and Targets columns, a clear start or stop button on every row, and pagination" />
 
-ZSegment is heavy-duty software, and the engine under it was genuinely good. The experience on top of it was not. Filters lived in two different places, so people never knew which to use. Empty screens told you nothing. Icons came from three different families that had clearly never met. Whole areas, like billing, had no real design at all.
+The same screen in the same state, before and after: a list of interfaces and a warning that the plan has none left. The "before" is the Interface List as it ran ahead of the revamp. The "after" is my redesign of it in Figma, with the same interfaces in it. What changed is how much you can see and do without opening anything: how many sources and targets each interface has, whether it's running, and what you can start or stop in one go.
+
+ZSegment is heavy-duty software, and the engine under it was genuinely good. The interface on top of it was not. When I joined in March 2023, the engineers walked me through the product, and the problems were easy to see. Filters lived in two places, half on top of the table and half in a sidebar, so people never knew which to use. Empty screens told you nothing. Custom icons sat next to library ones of different sizes and styles.
 
 <InPlainTerms>
-Think of ZSegment as the plumbing that lets a hospital's many computer systems talk to each other and move patient data around safely. The people using it ("operators") spend all day routing and checking that data. My job was the dashboard they stare at, not the pipes themselves.
+Think of ZSegment as the plumbing that lets a hospital's many computer systems talk to each other and move patient data around safely. The people using it (integration analysts and interface developers) spend their day building, routing and checking that data. My job was the screens they work in, not the pipes themselves.
 </InPlainTerms>
 
-<Figure src="/work/zsegment/workflow-diagram.png" alt="ZSegment workflow diagram: data routed from HIE, Web Services, Pharmacy, and Payors, through ZSegment, out to Labs, Billing, EHR, and Hospitals" aspect="video" caption="Where ZSegment sits: patient data comes in from HIEs, web services, pharmacies and payors, and goes out to labs, billing, EHRs and hospitals. Operators watch all of it from one screen." />
+<Figure src="/work/zsegment/workflow-diagram.png" alt="ZSegment workflow diagram: data routed from HIE, Web Services, Pharmacy, and Payors, through ZSegment, out to Labs, Billing, EHR, and Hospitals" aspect="video" caption="Where ZSegment sits: patient data comes in from HIEs, web services, pharmacies and payors, and goes out to labs, billing, EHRs and hospitals." />
 
-The result was predictable: extra clicks, support tickets full of "where do I click?", and a first week on the job that every new operator spent quietly lost.
+{/* TODO(Harshil): confirm you're comfortable saying publicly that ZSegment was still working toward its first customers during the redesign. If not, delete the next paragraph. */}
+
+ZSegment was also a young product, still working toward its first customers for most of this time. So I wasn't redesigning around a crowd of existing users. I was designing for the people we expected: integration analysts who build interfaces every day, and architects who decide which engine a hospital buys. An interview our marketing team ran with Harish, an interface engineer on our team, put it plainly. Analysts aren't core developers, they want something easy to learn, and learning a new engine usually takes three to six months.
 
 <Callout>
 The product was not missing features. It was missing a mental model, a way to actually understand what you were looking at.
@@ -51,15 +55,15 @@ The product was not missing features. It was missing a mental model, a way to ac
 
 </Section>
 
-<Section eyebrow="02 · Role & process" title="Sole designer, soup to nuts">
+<Section eyebrow="02 · Role & process" title="The product's designer, from the first screen">
 
-I owned research, information architecture (how the product is organized and labeled), interaction, and visual design, and I designed the marketing site and comparison page too.
+I owned research, information architecture (how the product is organized and labeled), interaction and visual design. Kesav, our CTO, reviewed the work, and Aayush, our design lead, reviewed it on the design side. Later I designed the marketing site and a comparison page too.
 
 <ProcessSteps>
-  <Step n="01" title="Research and alignment" image="/work/zsegment/persona-arvindhan.png" imageAlt="Persona: Arvindhan, 32, Senior Healthcare Engineer" image2="/work/zsegment/persona-julia.png" image2Alt="Persona: Julia, 27, Junior Data Engineer">Ran a user-persona study with PM Soumya and walked through the product flow by flow with PM and engineers.</Step>
-  <Step n="02" title="Information architecture" image="/work/zsegment/information-architecture.png" imageAlt="ZSegment information architecture: menu tree from Login through Dashboard, Interfaces, Messages, Management, and more">Rebuilt the menu and navigation with the engineering leads, and wrote out the user flow before drawing a single screen.</Step>
-  <Step n="03" title="Design system">
-Standardized a single 16x16 icon set, fixed the typography rules, and turned error and empty states into one consistent system.
+  <Step n="01" title="Learn the engine (March to April 2023)">The engineers briefed me on how ZSegment works, and I designed the first interface screens. After Kesav's first review I changed the layout's structure, moved the navigation to the left, and added icons to the function tree and sorting and filters to lookup tables.</Step>
+  <Step n="02" title="Fix the basics (June to October 2023)">I moved all filters into one place, designed an empty state for every "nothing here yet" moment, and put every custom icon on one 16x16 grid. In October I took a full set of refinements to Kesav and Akhilesh: the secondary menu, tables, icons, drawers, and an indicator that always shows which environment you're in.</Step>
+  <Step n="03" title="Design system (December 2023)">
+I built a set of reusable components (tables, modals, login, error pages, forms, the settings menu) that our other products could use too, then aligned ZSegment's screens to it.
 <StepImage src="/work/zsegment/design-system-custom-icons.png" alt="Design system: custom icon set alongside the type scale" />
 <StepImage src="/work/zsegment/design-system-library-icons.png" alt="Design system: icon library principles, outlined, filled, and two-tone sets" />
 <StepImage src="/work/zsegment/design-system-buttons.png" alt="Design system: button principles, usage, and components" />
@@ -68,56 +72,60 @@ Standardized a single 16x16 icon set, fixed the typography rules, and turned err
 <StepImage src="/work/zsegment/design-system-empty-state-system-metric.png" alt="Design system: empty-state pattern applied to the system-metrics screen" />
 <StepImage src="/work/zsegment/design-system-empty-state-interface-metric.png" alt="Design system: empty-state pattern applied to the interface-metrics screen" />
 </Step>
-  <Step n="04" title="Iteration">Tested with internal stakeholders and refined.</Step>
+  <Step n="04" title="Rethink the structure (March to August 2024)" image="/work/zsegment/information-architecture.png" imageAlt="ZSegment information architecture: menu tree from Login through Dashboard, Interfaces, Messages, Management, and more">With PM Soumya and our interface experts Harish and Aravindhan, I re-sorted the menu and mapped the sitemap. Then I redesigned flow by flow: Interfaces as a tree, onboarding, version history, connectors, and the messages screen.</Step>
+  <Step n="05" title="Personas" image="/work/zsegment/persona-arvindhan.png" imageAlt="Persona: Arvindhan, 32, Senior Healthcare Engineer" image2="/work/zsegment/persona-julia.png" image2Alt="Persona: Julia, 27, Junior Data Engineer">Two personas, a senior healthcare engineer and a junior data engineer, kept the redesign honest about who it was for. The Interfaces menu was the first flow designed around them.</Step>
+  <Step n="06" title="Ship in pieces (July 2024 onward)">When the full revamp was paused, I proposed shipping the parts that were ready: the new logo, the navigation colour and the new icons first. Smaller changes went to the engineers a few at a time, so they never had to rebuild everything at once.</Step>
 </ProcessSteps>
 
 </Section>
 
-<Section eyebrow="03 · Key decisions" title="Three decisions that removed the confusion">
+<Section eyebrow="03 · Key decisions" title="Three decisions, and one I changed my mind on">
 
-<Decision n="01" title="Put all the filters in one place">
+<Decision n="01" title="Put all the filters in one place (2023)">
 
-**What.** Moved every filter into the left sidebar instead of splitting them between the table header and the sidebar.
+**What.** On the messages screen, filters were split between the top of the table and the sidebar. In June 2023 I moved all of them into the left sidebar.
 
-**Why.** Dense tables need one source of truth. With filters in two spots, people set one, missed the other, and ran half a query without realizing it.
+**Why.** Dense tables need one source of truth. With filters in two places, it's easy to set one, miss the other, and run half a query without realizing it.
 
 **Tradeoff.** A wider sidebar leaves less room for the table, which gets tight on small monitors.
 
-**Result.** Operators told us filtering finally makes sense, and the "where are the filters?" tickets stopped.
+**Result.** It fixed the immediate confusion. A year later, though, I moved filtering again (see the next decision).
 
 </Decision>
 
-<Decision n="02" title="Rebuilt the screen people live in">
+<Decision n="02" title="Rebuild the screen people work in (2024)">
 
-**What.** Redesigned the messages module (where operators spend most of their day). One search bar instead of a confusing "basic vs advanced" split, filters on top of the table, a save-view button, and the important data promoted up so it is not buried three taps deep.
+**What.** I redesigned the messages screen from its user flow up, after working through its edge cases with Soumya and Aravindhan. One search instead of separate "basic" and "advanced" searches. Inputs on top of the table. A save-view button. A restructured message drawer: the raw message merged into the Body tab, and message segments moved to the top level.
 
 <InPlainTerms>
-A "message" here is a packet of patient data moving between systems, and a "segment" is one field inside it (like a date or an ID). Operators dig through these all day, so every extra tap is a tiny tax on their time.
+A "message" here is a packet of patient data moving between systems, and a "segment" is one part inside it (like a date or an ID). People dig through these all day, so every extra tap adds up.
 </InPlainTerms>
 
-**Why.** Roughly 60% of an operator's day is in this one screen. The old version hid the useful bits and made people re-type the same query every morning like a bad Groundhog Day loop.
+{/* TODO(Harshil): check this "Why" is how you'd explain it, in your own words. */}
 
-**Tradeoff.** Expanding the segments leaves the message body less room, which we softened by letting people collapse it.
+**Why.** Once I'd mapped the whole flow, filtering belonged next to the columns it filters, not in a panel off to the side. And people look for the same things again and again, so they shouldn't have to rebuild the same query each time. That's what save-view is for.
 
-**Result.** Operators find segments about 3x faster, 85% of them adopted the save-view feature within two weeks, and "where is this in the drawer?" tickets dropped to zero.
+**Tradeoff.** It undid part of my own 2023 decision. Expanding the segments also leaves the message body less room, which we softened by letting people collapse it.
+
+**Result.** I presented it to Kesav in August 2024 and reworked the layout from his feedback. It didn't ship as one release, but in late 2026 the engineers moved search into the table's column headers on the Interfaces, Messages and Connectors screens, the same direction as this design.
 
 </Decision>
 
-<Decision n="03" title="Designed five honest empty states">
+<Decision n="03" title="Design five honest empty states">
 
-**What.** Built a distinct empty state for every "nothing here yet" moment (no interface defined, no source data, no targets, no messages, no schema selected).
+**What.** A distinct empty state for every "nothing here yet" moment: no interface defined, no source, no targets, no messages, no schema selected.
 
-**Why.** The old product just showed a blank screen, which left people wondering if they broke something, if data was still loading, or if the feature even applied to them.
+**Why.** A blank screen leaves people wondering whether they broke something, whether data is still loading, or whether the feature even applies to them. A new product shows a lot of empty screens, because nobody has built anything yet.
 
-**Tradeoff.** Five states take time to design, but once defined, engineers reused the pattern everywhere.
+**Tradeoff.** Five states take time to design, but once the pattern exists it can be reused anywhere.
 
-**Result.** Confusion tickets fell. One operator put it best: "Now I know what to do next instead of feeling lost."
+**Result.** The pattern became part of the design system and was later applied to the system-metrics and interface-metrics screens.
 
 </Decision>
 
 </Section>
 
-<Section eyebrow="04 · Solution & artifacts" title="The restructured product">
+<Section eyebrow="04 · Solution & artifacts" title="The redesigned product">
 
 <InPlainTerms>
 Mirth Connect is the older, well-known competitor in this space. The comparison page is simply the "here is why we are easier to live with" pitch.
@@ -130,7 +138,7 @@ Redesigned navigation and information architecture
 </Artifact>
 
 <Artifact n="02">
-A reworked messages module with a cleaner drawer and one unified search
+A reworked messages screen with one search, save-view and a cleaner drawer
 <StepImage src="/work/zsegment/messages-module-1.png" alt="Reworked messages module: unified search and filters" />
 <StepImage src="/work/zsegment/messages-module-2.png" alt="Reworked messages module: message detail drawer" />
 <StepImage src="/work/zsegment/messages-module-3.png" alt="Reworked messages module: save-view in action" />
@@ -146,7 +154,7 @@ A complete five-state empty-state system
 </Artifact>
 
 <Artifact n="04" image="/work/zsegment/icon-set-16x16.png" imageAlt="Standardized 16x16 icon set, used product-wide">
-One standardized 16x16 icon set, used product-wide
+One standardized 16x16 icon set
 </Artifact>
 
 <Artifact n="05" image="/work/zsegment/environment-settings.png" imageAlt="Billing, subscription, and environment-settings flows">
@@ -154,7 +162,7 @@ Billing, subscription, and environment-settings flows
 </Artifact>
 
 <Artifact n="06" image="/work/zsegment/onboarding-screens.png" imageAlt="Onboarding screens for new operators">
-Onboarding screens for new operators
+Onboarding screens for new users
 </Artifact>
 
 <Artifact n="07" video="/work/zsegment/zsegment-vs-mirth-connect.mp4">
@@ -165,15 +173,19 @@ The marketing site, a "ZSegment vs Mirth Connect" comparison page, and a 3D prod
 
 </Section>
 
-<Section eyebrow="05 · Impact" title="In production across 8 health systems">
+<Section eyebrow="05 · Impact" title="What shipped, and what didn't">
 
-<Metrics>
-  <Metric value="8" label="Healthcare systems live" />
-  <Metric value="85%" label="Adopted save-view in 2 weeks" />
-  <Metric value="3x" label="Faster to find segments" />
-</Metrics>
+{/* TODO(Harshil): once you have screenshots of the product as it runs today (dev environment), add a "today" figure here. */}
 
-Live across systems including UTMB (54%), LCMC (17%), SamHealth (10%), and BryanHealth (5%). Across early-2026 support data, the "UX confusion" category of tickets shrank as the redesigns shipped, with the leftover volume shifting toward bugs and feature requests instead of "where do I click?"
+Not everything I designed shipped, and not all at once.
+
+- **Shipped early:** the 2023 fixes (filters, empty states, icons and type), and in 2024 the new logo, the navigation colour and the new icons.
+- **Shipped in pieces:** smaller UI changes went to the engineers a few at a time, including a clearer way to open and close the secondary menu in December 2024.
+- **Paused:** the full revamp, in July 2024, while the product's priorities shifted.
+- **Still arriving:** in late 2026 the engineers moved search into the table headers, in the same direction as my 2024 messages redesign.
+- **Marketing:** the ZSegment website, the "ZSegment vs Mirth Connect" page (2025) and the product's data-flow diagram (2026).
+
+<PullQuote name="Soumya A." />
 
 </Section>
 
@@ -181,6 +193,8 @@ Live across systems including UTMB (54%), LCMC (17%), SamHealth (10%), and Bryan
 
 One icon or one filter pattern sounds trivial. Multiplied across hundreds of dense screens, that consistency becomes a usability multiplier. I would build the system even earlier next time.
 
-Owning everything from the product UI to the marketing site taught me they reinforce each other: the clarity I designed into the messages module became a literal selling point in the pitch. And "I actually understand the drawer now" validated the work as much as any chart could.
+Designing a product before it has many users is different from redesigning one people already know. There is less to measure, so the reasoning has to be clearer. That is why I leaned on the engineers who build interfaces every day, and on personas we kept checking against.
+
+A redesign doesn't have to ship all at once to matter. When the full revamp was paused, shipping it in pieces kept the work alive. Some of those ideas are still being built today.
 
 </Section>

@@ -8,7 +8,7 @@ import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 type Viz = "compare" | "blocks" | "bars" | "tiles";
 
 // Every number here is already stated in its case study. The little charts
-// draw the number itself (8 blocks for 8 systems), never invented data.
+// draw the number itself (4 blocks for 4 weeks), never invented data.
 const stats: {
   value: number;
   suffix?: string;
@@ -18,16 +18,15 @@ const stats: {
   viz: Viz;
 }[] = [
   {
-    value: 3,
-    suffix: "x",
-    label: "faster to find message segments",
-    project: "ZSegment",
-    href: "/work/zsegment",
-    viz: "compare",
+    value: 4,
+    label: "weeks from kickoff to a live AI assistant",
+    project: "Ask Jeeves",
+    href: "/work/ask-jeeves",
+    viz: "blocks",
   },
   {
-    value: 8,
-    label: "healthcare systems in production",
+    value: 3,
+    label: "years designing a healthcare data engine",
     project: "ZSegment",
     href: "/work/zsegment",
     viz: "blocks",

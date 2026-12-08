@@ -7,6 +7,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Bank, JourneyFlow, Phone, Phones, VisualSystem } from "@/components/work/mdx-mobile";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Carousel } from "@/components/work/Carousel";
+import { BeforeAfterSlider } from "@/components/work/BeforeAfterSlider";
 import { cn } from "@/lib/cn";
 import { testimonials } from "@/lib/testimonials";
 import { sectionId } from "@/lib/toc";
@@ -230,12 +231,20 @@ export function BeforeAfter({
   after,
   beforeAlt = "Before",
   afterAlt = "After",
+  caption,
 }: {
   before?: string;
   after?: string;
   beforeAlt?: string;
   afterAlt?: string;
+  caption?: string;
 }) {
+  // Both images in: a draggable comparison. Otherwise, placeholders side by side.
+  if (before && after) {
+    return (
+      <BeforeAfterSlider before={before} after={after} beforeAlt={beforeAlt} afterAlt={afterAlt} caption={caption} />
+    );
+  }
   return (
     <div className="my-10 grid gap-4 sm:grid-cols-2">
       {[
