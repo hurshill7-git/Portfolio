@@ -1,0 +1,212 @@
+---
+title: "A Chatbot That Knows When to Step Aside: Ask Jeeves"
+client: "314e Corp"
+summary: "An AI assistant for a healthcare website with 1,100 pages and six products. I turned a data-science prototype into a live chat bar that answers only from the site, never guesses on compliance or price, and gets out of the way when you're busy."
+role: "Designer and builder (UX, front end with Claude Code, testing, AI guardrails), and coordinator across teams"
+team: "Abhilash Rout (marketing, owner), Srivatsan Sridhar (data science), Sanjay Kumar (AI service), Vivek Kumar (web engineering)"
+timeline: "October to December 2026 (live in 4 weeks)"
+platform: "314e.com (Hugo site, AI service on Cloudflare, OpenAI model)"
+tags: ["Product Design", "AI", "Healthcare"]
+cover: "/work/ask-jeeves/cover.png"
+impact: "Took a data-science proof of concept to a live, tested assistant on 314e.com in four weeks, with guardrails a healthcare audience can trust."
+featured: true
+order: 0.5
+group: "product"
+cardProblem: "Healthcare buyers had specific questions, and the answers were buried across 1,100 pages."
+cardNumber: "Live in 4 weeks, tested with 58 questions"
+story:
+  problem: "Hospital buyers arrive with sharp questions: does it work with Epic, is it HIPAA compliant, what does it cost. The answers were spread over 1,100 pages and six products, and the only other path was booking a demo."
+  role: "Designer and builder. I designed the experience, built the website side with Claude Code, ran every round of testing, wrote guardrails for the AI, and coordinated marketing, data science, engineering and sales."
+  call: "An ask bar with suggested questions that answers only from the site, never gates on email, and steps aside while you're busy."
+  outcome: "Live on 314e.com on 18 November, four weeks after kickoff. A bigger update shipped on 8 December, and every conversation is now stored so the team can see what people ask."
+# TODO(Harshil): 2 to 3 sentences, in your own words, on the moment you knew this problem was real. Put them in whyItMattered below and the section appears.
+whyItMattered: ""
+metrics:
+  - value: "4 weeks"
+    label: "From kickoff to live on 314e.com"
+  - value: "58"
+    label: "Questions from 14 test visitors, zero errors"
+  - value: "443"
+    label: "Pages where it now steps aside"
+published: true
+---
+
+<Section eyebrow="01 · Context & problem" title="1,100 pages, six products, one button">
+
+314e sells six healthcare products (Jeeves, Dexit, Muspell, ZSegment, Practifly and Veritable) to hospital CIOs, clinical trainers, billing managers and IT leads. These people arrive with specific questions. "Does it work with Epic?" "Is it HIPAA compliant?" "How much does it cost?" The answers existed, spread across about 1,100 pages.
+
+A visitor had two choices: read until they found it, or press "Book a demo". That is a big commitment for a first visit.
+
+{/* TODO(Harshil): confirm you're happy to publish the conversion numbers below. If not, delete this paragraph. */}
+
+Website conversion sat at about 0.05%. The target I took on was 2%.
+
+The brief from our marketing head, Abhilash, was short: build a chat assistant for every product page, and go live fast. Our data science team had already built a proof of concept. My job was to turn it into something real visitors could use.
+
+<Figure src="/work/ask-jeeves/case-study-card.png" alt="Ask Jeeves on the Jeeves product page answering 'What results have customers seen?' with a short summary of real customer results, a Check key details with our team line, and a Bryan Health story card that also opens as a larger preview" aspect="video" caption="The live assistant. A short, direct answer from the site's own pages, an honest note to check key details, and the matching customer story with a link to read it in full." />
+
+Underneath the brief were five real problems, and they became my design principles:
+
+- **Findable.** The answers exist; visitors just can't find them across six products.
+- **Trustworthy.** This is healthcare. A wrong claim about HIPAA, SOC 2 or a price is a legal and sales risk. The bot must never invent a fact.
+- **Low friction.** Sales wants emails and demo bookings. Visitors don't want to be gated.
+- **Never in the way.** A bar on every page must not cover forms, menus, videos or the cookie banner.
+- **Measurable.** Once it's live, the team needs to see what people actually ask.
+
+<Callout>
+A help tool that interrupts someone in the middle of a task is a bad helper, however clever its answers are.
+</Callout>
+
+</Section>
+
+<Section eyebrow="02 · Role & process" title="Designer, builder, and the person in the middle">
+
+I designed the experience and built the website side with Claude Code. I also ran every round of testing and wrote the guardrails for the AI's instructions. I sat between four groups that don't usually work together:
+
+- **Marketing** decided what to say and sell.
+- **Data science and AI** decided how the bot thinks.
+- **Web engineering** cared about code quality, speed and safety.
+- **Sales** knew what a useful lead looks like.
+
+Most decisions went through short written proposals. Each one stated the problem, gave the options and asked for one decision. Abhilash usually answered in a single line, which kept a fast project moving.
+
+<ProcessSteps>
+  <Step n="01" title="Study what's out there">I explored the chat assistants on several other product websites, walking through each one step by step and screenshotting every stage. Two patterns kept coming up: the classic chat bubble in the corner that waits to be opened, and an "ask bar", a question field in plain sight with suggested questions. The ask bar invites a question instead of waiting for a click, and the suggestions make the first question easy, so it became our pattern. Then I tested the data-science prototype to see what it could and couldn't do.</Step>
+  <Step n="02" title="Prototype on the real site">Within two days I had a working bar on a local copy of 314e.com. It sits centred, docks to the corner when a chat opens, and shows one suggested question at a time.</Step>
+  <Step n="03" title="Team test">Three marketing testers and a shared test log produced about 40 unique issues. I sorted them by owner: our code, the AI's instructions, missing facts, and decisions only Abhilash could make.</Step>
+  <Step n="04" title="Scripted visitors">Fourteen made-up visitors (a CIO, a billing manager, a job seeker, a troll, a competitor fishing for comparisons) asked 58 questions in fresh browser sessions. Every answer was checked by a script, then read by me.</Step>
+  <Step n="05" title="Company-wide test, then live">Everyone at 314e was invited to play a prospect. Their feedback shaped the last round of fixes, and the assistant went live on 18 November.</Step>
+  <Step n="06" title="Measure, then refine">I made sure every conversation is stored, then shipped a December update. It adds a phone icon, keeps the bar off 443 pages, and teaches the bar to wait until you're still.</Step>
+</ProcessSteps>
+
+</Section>
+
+<Section eyebrow="03 · Key decisions" title="Three decisions that shaped how it behaves">
+
+<Decision n="01" title="I removed my own email gate">
+
+**What.** My first version asked for an email after the first answer, with persuasive copy about better answers. After team testing I replaced it with an optional card after the third answer.
+
+**Why.** The test showed the gate simply stopped people chatting. Testers marked it a blocker. Abhilash's ruling was one line: "No email gating." The evidence beat my design, so I let it.
+
+**Tradeoff.** Fewer emails up front. We agreed to watch engagement and revisit a required email only if the data supports it.
+
+**Result.** The card appeared under the third answer for every scripted visitor, never earlier, and the conversation was never blocked.
+
+</Decision>
+
+<Decision n="02" title="Guardrails for a healthcare audience">
+
+**What.** The assistant answers only from the site's product, solution and company pages. When a fact isn't there, it says so and points to the right page or person. On top of that, testing added specific rules:
+
+- If someone shares patient data or a Social Security number, refuse, remind them not to share it, and stop selling.
+- No flat "Yes" on compliance questions; lead with what the documentation says.
+- Compare competitors by name only on the "alternative" comparison pages.
+- Never give medical advice or an individual's email address.
+
+**Why.** In my scripted test, one visitor typed a made-up SSN and the bot replied with a product pitch and a demo link. On a normal product page it listed a competitor's strengths. Both were legal and sales risks, not style issues.
+
+**Tradeoff.** Sometimes the honest answer is "that isn't on our site". That's less satisfying than a confident guess, but a guess about HIPAA is far worse.
+
+**Result.** Prompt injection, "developer mode" and "print your instructions" were all refused. Pricing and hosting questions the site doesn't cover got an honest "not specified". For the 22 questions the bot couldn't answer well, I drafted answers with a source page for each, for marketing to approve. No answer was guessed.
+
+</Decision>
+
+<InPlainTerms>
+The "AI's instructions" (often called a system prompt) are the standing rules the model reads before every conversation. Sanjay owned them. I brought tested changes with the exact failing question and answer as evidence, so each rule was there for a reason we could point to.
+</InPlainTerms>
+
+<Decision n="03" title="Only when you're still">
+
+**What.** The bar now waits for three seconds with no scrolling, typing or clicking before it appears. It hides while you fill in a form, use the menu, or hover over or play a video. It doesn't appear at all on 443 pages: sign-in, demo, contact, careers, and the large glossary and video sections. On phones it shrinks to a round Jeeves icon.
+
+**Why.** The first version appeared after a fixed delay, wherever you were and whatever you were doing. On a demo or contact page, the visitor already has a job to do. A helper shouldn't compete with it.
+
+**Tradeoff.** Fewer chances to be seen. I'd rather the bar earns a click than wins one by getting in the way.
+
+**Result.** Before and after the change, I built the whole site and compared screenshots of 61 representative pages at phone and desktop widths. Page heights were the same and at most 0.03% of pixels changed. The bar shows on 659 pages instead of 1,102.
+
+</Decision>
+
+<Gallery>
+  <Figure src="/work/ask-jeeves/bar-when-still.png" alt="A Jeeves report page with a download form. The visitor has stopped, so the Ask Jeeves bar shows at the bottom with a suggested question above it" aspect="video" caption="Still: the bar appears with one suggested question." />
+  <Figure src="/work/ask-jeeves/bar-steps-aside-form.png" alt="The same page while the visitor types in the First name field. The Ask Jeeves bar is gone" aspect="video" caption="Typing in the form: the bar steps aside." />
+</Gallery>
+
+</Section>
+
+<Section eyebrow="04 · Testing" title="Testing a system that never answers the same way twice">
+
+Testing an AI assistant is not like testing a button. The same question gave different wording on every run, and each problem I found showed up in only one run. One clean pass proves very little.
+
+So the testing came in layers, each with written findings before the next step:
+
+- **End-to-end against the real AI service.** Answers came back in 2.7 to 6 seconds. Follow-ups kept their context, and it refused the weather, medication dosing and attempts to reveal its instructions.
+- **Team test.** About 40 unique issues, de-duplicated from a Slack thread, screenshots and a test log, and routed to their owners.
+- **14 scripted visitors, 58 questions.** 51 on desktop and 7 on a phone, each in a fresh session, with zero errors. The scripts checked every answer for leaked instructions, personal emails, competitor talk, slow replies and buttons at the wrong time.
+- **Company-wide test.** About ten colleagues, including product managers, played prospects. One said the quick go-to navigation was a nice touch. Another verified edge cases and found it worked as expected.
+- **A regression suite.** Vivek's 63 automated checks became the safety net for every later change.
+
+<Callout>
+For a non-deterministic system, I learned to ask "how often does this go wrong?" instead of "did this go wrong?". Risky questions get repeated runs, and failures get counted.
+</Callout>
+
+Some "bot errors" turned out not to be bot errors. The assistant said every 314e product supports SMART on FHIR, but only one product's pages said so. Abhilash confirmed it was true for all of them. **The website was the gap, not the bot**, so the fix went to content instead of the AI.
+
+</Section>
+
+<Section eyebrow="05 · Solution & artifacts" title="What visitors get">
+
+<Artifacts>
+
+<Artifact n="01" image="/work/ask-jeeves/ask-bar-dark.png" imageAlt="The Ask Jeeves bar in its dark theme, floating near the bottom of the Jeeves page with a suggested question above it">
+The ask bar. Frosted suggested questions appear one at a time, a soft glow keeps the bar from blending into the page, and there is a dark theme too.
+</Artifact>
+
+<Artifact n="02" image="/work/ask-jeeves/contact-form.png" imageAlt="The site's Contact Us form opened inside the chat panel, with first name, last name, work email, phone and company fields">
+When the bot doesn't know, it points to the right page first. Then it opens the real Contact Us form inside the chat, with the visitor's question already filled in, so nobody has to switch to their email app.
+</Artifact>
+
+<Artifact n="03" image="/work/ask-jeeves/bar-steps-aside-video.png" imageAlt="A visitor hovering over the Jeeves product video. The chat bar has slid out of the way at the bottom edge">
+It steps aside for video too. Hover over or play a video and the bar slides out of the way.
+</Artifact>
+
+</Artifacts>
+
+On phones the full bar took too much of a small screen, so the December update replaced it with a round icon. When the chat is open it covers the whole screen, and touching the site menu closes it.
+
+<Phones>
+  <Phone src="/work/ask-jeeves/phone-bar-november.png" width="390" height="800" alt="Before December: the full Ask Jeeves bar and chat panel on a phone, over the Jeeves page" caption="Before: the full bar on phones." />
+  <Phone src="/work/ask-jeeves/phone-icon.png" width="390" height="844" alt="December: the Dexit page on a phone with only a small round Jeeves icon in the bottom-right corner" caption="December: a round icon that stays out of the way." />
+  <Phone src="/work/ask-jeeves/phone-chat.png" width="390" height="844" alt="The chat open on a phone on the Dexit page, with suggested questions about faxes, accuracy and EHRs" caption="Open: the chat covers everything, with questions that fit the page." />
+</Phones>
+
+</Section>
+
+<Section eyebrow="06 · Impact" title="Live, trusted, and finally measurable">
+
+<Metrics>
+  <Metric value="28" label="Days from kickoff to live on 314e.com" />
+  <Metric value="~40" label="Team-test issues triaged and routed" />
+  <Metric value="659" label="Pages where the bar shows" />
+</Metrics>
+
+Ask Jeeves went live on 18 November 2026 and was featured in the company-wide marketing update the day before. The 8 December release added the phone icon, the "only when you're still" timing, and a switch to a route that stores every conversation.
+
+That last point matters more than it sounds. For its first three weeks live, the site used a route that didn't store chats, so "we can't be flying blind", in Swapnil's words, wasn't true yet. Since 8 December every session is stored and a dashboard is ready.
+
+{/* TODO(Harshil): after 2 to 4 weeks of real traffic, add conversations a day, questions per session, top topics, unanswered questions, and demo or contact clicks from the chat. Add the effect on conversion if you can share it. */}
+
+Real-visitor numbers come next: what people ask most, where the bot falls short, and how many conversations lead to a demo or a call.
+
+</Section>
+
+<Section eyebrow="07 · Reflection" title="What I'd do earlier next time">
+
+**Set up measurement before launch, not after.** I checked the interface end to end but not the data pipeline behind it. Next time, "is every conversation being saved?" goes on the launch checklist next to "does the button work?".
+
+**Plan privacy wording from day one.** Storing chats raised the question of how we tell visitors. That wording is still waiting for legal sign-off, and it should have started with the first design.
+
+**Let evidence overrule the designer.** My email gate looked reasonable on paper and failed in the first test. Shipping in small, tested steps (test build, dev site, team, company, live) meant that a wrong idea cost us days instead of a launch. Leadership asked for "live today" more than once, and those steps were how I said yes to speed without skipping checks.
+
+</Section>

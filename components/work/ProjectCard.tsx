@@ -23,7 +23,7 @@ export function ProjectCard({
       className="group block"
       aria-label={`View case study: ${work.title}`}
     >
-      <Tilt className="rounded-xl">
+      <Tilt className="relative rounded-xl">
         <MediaFrame
           src={work.cover || undefined}
           alt={work.title}
