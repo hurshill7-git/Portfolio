@@ -20,7 +20,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "For delivering exceptional help on the Jeeves videos and helping our customers adopt Jeeves: kudos for leading and executing it end-to-end.",
-    name: "Abhilash R.",
+    name: "Abhilash",
     role: "Product Marketing Manager",
     topic: "Jeeves videos",
     featured: true,
@@ -28,7 +28,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Great work on the redesign. Your skills and commitment will be crucial as we move forward.",
-    name: "Soumya A.",
+    name: "Soumya",
     role: "Product Manager",
     topic: "ZSegment redesign",
     featured: true,
@@ -36,7 +36,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "A big shoutout for the clear guidelines and support on the Jeeves help videos.",
-    name: "Hari N.",
+    name: "Hari",
     role: "Sr. Graphic Designer",
     topic: "Jeeves help videos",
     featured: true,
@@ -44,14 +44,14 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Your contribution to getting the ViVE requirements out on time is truly invaluable.",
-    name: "Nahid N.",
+    name: "Nahid",
     role: "Sr. User Experience Designer",
     topic: "ViVE requirements",
     featured: true,
   },
   {
     quote: "Vibe coded content looks amazing, great work!",
-    name: "Pallavi K.",
+    name: "Pallavi",
     role: "Sr. User Experience Designer",
     topic: "Vibe coded content",
     featured: true,
@@ -60,23 +60,23 @@ export const testimonials: Testimonial[] = [
   // Held for later (not shown on the homepage):
   {
     quote: "Rockstar.",
-    name: "Hari N.",
+    name: "Hari",
     role: "Sr. Graphic Designer",
   },
   {
     quote:
       "Thanks for the ongoing UI revamp, a refreshing 'interface lift' that's got us all clicking with joy.",
-    name: "Soumya A.",
+    name: "Soumya",
     role: "Product Manager",
   },
   {
     quote:
       "Thank you for making our designs shine, even in the eleventh hour.",
-    name: "Purnima R.",
+    name: "Purnima",
   },
   {
     quote: "Thanks for all the amazing work.",
-    name: "Abhilash R.",
+    name: "Abhilash",
     role: "Product Marketing Manager",
   },
 ];
