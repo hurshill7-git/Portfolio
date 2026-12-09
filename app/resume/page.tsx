@@ -28,6 +28,7 @@ const hasPdf = fs.existsSync(path.join(process.cwd(), "public", "resume.pdf"));
 
 const contactLinks = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
   { label: "LinkedIn", value: linkedinDisplay, href: site.socials.linkedin },
   { label: "Portfolio", value: site.url.replace(/^https?:\/\//, ""), href: site.url },
 ];
