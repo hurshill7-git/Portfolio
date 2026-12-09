@@ -27,7 +27,7 @@ export function AtsResume() {
         <p className="ats-title">{site.role}</p>
         <p className="ats-contact">
           {site.location} | <a href={`mailto:${site.email}`}>{site.email}</a> |{" "}
-          <a href={site.socials.linkedin}>{linkedinDisplay}</a> |{" "}
+          {site.phone} | <a href={site.socials.linkedin}>{linkedinDisplay}</a> |{" "}
           <a href={site.url}>{portfolio}</a>
         </p>
       </div>
