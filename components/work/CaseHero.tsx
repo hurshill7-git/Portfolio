@@ -148,7 +148,7 @@ export function CaseHero({ work }: { work: Work }) {
                 {work.metrics.map((m) => (
                   <RevealItem
                     key={m.label}
-                    className="flex flex-col justify-between gap-6 rounded-2xl border border-accent/25 bg-accent-soft p-5 md:p-6"
+                    className="glass-accent flex flex-col justify-between gap-6 rounded-2xl p-5 md:p-6"
                   >
                     <dt className="order-2 text-sm leading-[1.5] text-ink-soft">{m.label}</dt>
                     <dd className="order-1 font-display text-5xl text-ink">
