@@ -231,6 +231,18 @@ body {
     backdrop-filter: blur(16px);
   }
 
+  /* Accent-tinted frosted card: the "At a glance" metric tiles. Same glass
+     layering as .glass, with the accent tint kept and a lighter hairline so
+     the page's light ribbon reads through it. */
+  .glass-accent {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02)),
+      var(--accent-soft);
+    border: 1px solid rgb(255 255 255 / 0.15);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+
   /* Container helper */
   .container-x {
     width: 100%;
@@ -544,6 +556,10 @@ a:focus-visible .logo-metal {
     --line-strong: rgb(255 255 255 / 0.55);
     --accent: #ff7a54;
     --glass-solid: #141416;
+  }
+  /* Frosted tiles turn solid so text keeps its contrast. */
+  .glass-accent {
+    background: var(--accent-soft), #141416;
   }
 }
 
