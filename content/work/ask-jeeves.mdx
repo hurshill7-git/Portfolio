@@ -19,8 +19,6 @@ story:
   role: "Designer and builder. I designed the experience, built the website side with Claude Code, ran every round of testing, wrote guardrails for the AI, and coordinated marketing, data science, engineering and sales."
   call: "An ask bar with suggested questions that answers only from the site, never gates on email, and steps aside while you're busy."
   outcome: "Live on 314e.com on 18 November, four weeks after kickoff. A bigger update shipped on 8 December, and every conversation is now stored so the team can see what people ask."
-# TODO(Harshil): 2 to 3 sentences, in your own words, on the moment you knew this problem was real. Put them in whyItMattered below and the section appears.
-whyItMattered: ""
 metrics:
   - value: "4 weeks"
     label: "From kickoff to live on 314e.com"
@@ -36,10 +34,6 @@ published: true
 314e sells six healthcare products (Jeeves, Dexit, Muspell, ZSegment, Practifly and Veritable) to hospital CIOs, clinical trainers, billing managers and IT leads. These people arrive with specific questions. "Does it work with Epic?" "Is it HIPAA compliant?" "How much does it cost?" The answers existed, spread across about 1,100 pages.
 
 A visitor had two choices: read until they found it, or press "Book a demo". That is a big commitment for a first visit.
-
-{/* TODO(Harshil): confirm you're happy to publish the conversion numbers below. If not, delete this paragraph. */}
-
-Website conversion sat at about 0.05%. The target I took on was 2%.
 
 The brief from our marketing head, Abhilash, was short: build a chat assistant for every product page, and go live fast. Our data science team had already built a proof of concept. My job was to turn it into something real visitors could use.
 
@@ -193,17 +187,13 @@ On phones the full bar took too much of a small screen, so the December update r
 
 Ask Jeeves went live on 18 November 2026 and was featured in the company-wide marketing update the day before. The 8 December release added the phone icon, the "only when you're still" timing, and a switch to a route that stores every conversation.
 
-That last point matters more than it sounds. For its first three weeks live, the site used a route that didn't store chats, so "we can't be flying blind", in Swapnil's words, wasn't true yet. Since 8 December every session is stored and a dashboard is ready.
-
-{/* TODO(Harshil): after 2 to 4 weeks of real traffic, add conversations a day, questions per session, top topics, unanswered questions, and demo or contact clicks from the chat. Add the effect on conversion if you can share it. */}
-
 Real-visitor numbers come next: what people ask most, where the bot falls short, and how many conversations lead to a demo or a call.
 
 </Section>
 
 <Section eyebrow="07 · Reflection" title="What I'd do earlier next time">
 
-**Set up measurement before launch, not after.** I checked the interface end to end but not the data pipeline behind it. Next time, "is every conversation being saved?" goes on the launch checklist next to "does the button work?".
+**Set up measurement before launch, not after.** I checked the interface end to end but not the data pipeline behind it. Next time, the questions the dashboard has to answer go on the launch checklist next to "does the button work?".
 
 **Plan privacy wording from day one.** Storing chats raised the question of how we tell visitors. That wording is still waiting for legal sign-off, and it should have started with the first design.
 
