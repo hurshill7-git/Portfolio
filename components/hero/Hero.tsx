@@ -7,7 +7,7 @@ import { getFeaturedWork } from "@/lib/work";
 // Each row links to the case study it comes from.
 const proof = [
   { project: "ask-jeeves", text: "AI assistant live on 314e.com in 4 weeks", href: "/work/ask-jeeves" },
-  { project: "zsegment", text: "3 years designing a healthcare data engine", href: "/work/zsegment" },
+  { project: "zsegment", text: "One system for a healthcare data engine", href: "/work/zsegment" },
   { project: "jeeves", text: "15+ in-product help videos", href: "/work/jeeves" },
   { project: "truman", text: "Consumer mobile app for India", href: "/work/truman" },
 ];
