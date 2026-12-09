@@ -307,7 +307,7 @@ export function PullQuote({ name }: { name: string }) {
 export function Callout({ children }: { children: React.ReactNode }) {
   return (
     <Reveal>
-      <aside className="relative my-12 overflow-hidden rounded-2xl border border-accent/30 bg-accent-soft p-6 md:p-8">
+      <aside className="glass-accent relative my-12 overflow-hidden rounded-2xl p-6 md:p-8">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/20 blur-3xl"
