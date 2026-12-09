@@ -3,7 +3,7 @@ title: "A Brilliant Engine, a Baffling Dashboard: ZSegment"
 client: "ZSegment"
 summary: "Three years designing the interface of a healthcare integration engine, from its first screens in 2023 to a redesign that shipped piece by piece. I turned a powerful but hard-to-read tool into one consistent system."
 role: "Product designer (research, IA, interaction, visual design, design system, marketing site)"
-team: "Kesav Kolla (CTO, design reviews), Akhilesh Pandey (engineering lead), Soumya Agrawal (PM), Aayush (design lead); built by Tanmay, Prakhar, Purushottam and Goutam"
+team: "Kesav (CTO, design reviews), Akhilesh (engineering lead), Soumya (PM), Aayush (design lead); built by Tanmay, Prakhar, Purushottam and Goutam"
 timeline: "March 2023 to 2026"
 platform: "Web app (Figma, Ant Design)"
 tags: ["Product Design", "Design Systems", "Healthcare"]
@@ -19,8 +19,6 @@ story:
   role: "Product designer from the first screens in March 2023: research, information architecture, interaction, visual design, the design system, and later the marketing site."
   call: "Fix the basics first (filters, empty states, icons), then rethink the structure: the menus, the Interfaces flow and the messages screen."
   outcome: "The fixes and the new look shipped. The full redesign was paused in 2024 and has shipped in pieces since, and the engineers were still building toward it in late 2026."
-# TODO(Harshil): 2 to 3 sentences, in your own words, on the moment you knew this problem was real. Put them in whyItMattered below and the section appears.
-whyItMattered: ""
 metrics:
   - value: "3 years"
     label: "Designing the product, March 2023 to 2026"
@@ -45,9 +43,7 @@ Think of ZSegment as the plumbing that lets a hospital's many computer systems t
 
 <Figure src="/work/zsegment/workflow-diagram.png" alt="ZSegment workflow diagram: data routed from HIE, Web Services, Pharmacy, and Payors, through ZSegment, out to Labs, Billing, EHR, and Hospitals" aspect="video" caption="Where ZSegment sits: patient data comes in from HIEs, web services, pharmacies and payors, and goes out to labs, billing, EHRs and hospitals." />
 
-{/* TODO(Harshil): confirm you're comfortable saying publicly that ZSegment was still working toward its first customers during the redesign. If not, delete the next paragraph. */}
-
-ZSegment was also a young product, still working toward its first customers for most of this time. So I wasn't redesigning around a crowd of existing users. I was designing for the people we expected: integration analysts who build interfaces every day, and architects who decide which engine a hospital buys. An interview our marketing team ran with Harish, an interface engineer on our team, put it plainly. Analysts aren't core developers, they want something easy to learn, and learning a new engine usually takes three to six months.
+ZSegment was a young product, and most of my design work went to the people we expected rather than a crowd of existing users: integration analysts who build interfaces every day, and architects who decide which engine a hospital buys. An interview our marketing team ran with Harish, an interface engineer on our team, put it plainly. Analysts aren't core developers, they want something easy to learn, and learning a new engine usually takes three to six months.
 
 <Callout>
 The product was not missing features. It was missing a mental model, a way to actually understand what you were looking at.
@@ -100,8 +96,6 @@ I built a set of reusable components (tables, modals, login, error pages, forms,
 <InPlainTerms>
 A "message" here is a packet of patient data moving between systems, and a "segment" is one part inside it (like a date or an ID). People dig through these all day, so every extra tap adds up.
 </InPlainTerms>
-
-{/* TODO(Harshil): check this "Why" is how you'd explain it, in your own words. */}
 
 **Why.** Once I'd mapped the whole flow, filtering belonged next to the columns it filters, not in a panel off to the side. And people look for the same things again and again, so they shouldn't have to rebuild the same query each time. That's what save-view is for.
 
@@ -175,8 +169,6 @@ The marketing site, a "ZSegment vs Mirth Connect" comparison page, and a 3D prod
 
 <Section eyebrow="05 · Impact" title="What shipped, and what didn't">
 
-{/* TODO(Harshil): once you have screenshots of the product as it runs today (dev environment), add a "today" figure here. */}
-
 Not everything I designed shipped, and not all at once.
 
 - **Shipped early:** the 2023 fixes (filters, empty states, icons and type), and in 2024 the new logo, the navigation colour and the new icons.
@@ -184,8 +176,6 @@ Not everything I designed shipped, and not all at once.
 - **Paused:** the full revamp, in July 2024, while the product's priorities shifted.
 - **Still arriving:** in late 2026 the engineers moved search into the table headers, in the same direction as my 2024 messages redesign.
 - **Marketing:** the ZSegment website, the "ZSegment vs Mirth Connect" page (2025) and the product's data-flow diagram (2026).
-
-<PullQuote name="Soumya A." />
 
 </Section>
 
