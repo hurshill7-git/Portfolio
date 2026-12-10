@@ -14,7 +14,8 @@ export type WorkFrontmatter = {
   client?: string;
   role: string;
   team?: string;
-  timeline: string;
+  /** Optional: a study can be stronger without a date range on it. */
+  timeline?: string;
   platform?: string;
   /** Disciplines / tags used for filtering. */
   tags: string[];

@@ -25,8 +25,8 @@ const stats: {
     viz: "blocks",
   },
   {
-    value: 3,
-    label: "years designing a healthcare data engine",
+    value: 5,
+    label: "empty states, one for every \"nothing here yet\" moment",
     project: "ZSegment",
     href: "/work/zsegment",
     viz: "blocks",

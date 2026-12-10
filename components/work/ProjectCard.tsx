@@ -42,8 +42,8 @@ export function ProjectCard({
       <div className="mt-5 flex flex-col gap-3">
         <div className="flex items-center gap-3">
           {work.client && <p className="label">{work.client}</p>}
-          <span className="text-line-strong">·</span>
-          <p className="label">{work.timeline}</p>
+          {work.client && work.timeline && <span className="text-line-strong">·</span>}
+          {work.timeline && <p className="label">{work.timeline}</p>}
         </div>
         <h3
           className={cn(
