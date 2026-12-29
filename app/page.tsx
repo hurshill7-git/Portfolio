@@ -25,13 +25,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} · ${site.role}`,
     description: homeDescription,
-    images: [{ url: "/work/zsegment/cover.png", alt: "ZSegment case study cover" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} · ${site.role}`,
     description: homeDescription,
-    images: ["/work/zsegment/cover.png"],
   },
 };
 
